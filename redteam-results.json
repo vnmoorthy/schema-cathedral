@@ -1,0 +1,829 @@
+{
+ "judgesReturned": 50,
+ "ideaCount": 50,
+ "allIdeas": [
+  {
+   "id": 1,
+   "name": "Hivemind Reef",
+   "pitch": "Every person in the room scans a QR and spawns a glowing bioluminescent creature, and the whole room grows a living 3D coral reef together on the projector."
+  },
+  {
+   "id": 2,
+   "name": "Chorus Engine",
+   "pitch": "The audience's phones become a single giant synthesizer, and the music they make together sculpts a 3D sound cathedral on the projector."
+  },
+  {
+   "id": 3,
+   "name": "Idea Galaxy",
+   "pitch": "Everyone drops their hackathon idea from their phone and watches it become a star in a live 3D galaxy where similar ideas form constellations and teams."
+  },
+  {
+   "id": 4,
+   "name": "Bug Kaiju",
+   "pitch": "The room fights a giant 3D monster built from real open-source GitHub issues, and every hit is an actual fix suggestion."
+  },
+  {
+   "id": 5,
+   "name": "Skyline Commons",
+   "pitch": "Each attendee builds one floor of a shared 3D skyscraper city from their phone, and the city tells the story of the room."
+  },
+  {
+   "id": 6,
+   "name": "Thread Loom",
+   "pitch": "The room weaves a giant 3D tapestry where every thread is a person and every crossing is a real connection they made today."
+  },
+  {
+   "id": 7,
+   "name": "Orbit",
+   "pitch": "The hackathon itself as a living planet: a real-time 3D globe where every builder in all 14 Builder Day cities is a light, every shipped project is a rocket launch, and the room votes by flinging energy at projects from their phones."
+  },
+  {
+   "id": 8,
+   "name": "Prompt Coliseum",
+   "pitch": "Two halves of the room battle with prompts, and the AI generates 3D gladiators that fight on the projector."
+  },
+  {
+   "id": 9,
+   "name": "Memory Aurora",
+   "pitch": "The room shares one-line memories of what they learned today, and they become a live aurora that ripples across a 3D sky."
+  },
+  {
+   "id": 10,
+   "name": "Pixel Planet",
+   "pitch": "The room collectively paints a spinning 3D planet pixel by pixel in real time, like r/place on a globe."
+  },
+  {
+   "id": 11,
+   "name": "Demo Constellation Live",
+   "pitch": "During demos, the room's live reactions shape a 3D star map judges see in real time."
+  },
+  {
+   "id": 12,
+   "name": "Schema Cathedral",
+   "pitch": "Point it at any Supabase project and your database becomes a glowing 3D city where every query, RLS check and write lights up live."
+  },
+  {
+   "id": 13,
+   "name": "Agent Aquarium",
+   "pitch": "Watch AI coding agents think in real time as glowing creatures swimming through your codebase, and step in when one gets lost."
+  },
+  {
+   "id": 14,
+   "name": "Git Galaxy",
+   "pitch": "Any GitHub repo becomes a navigable galaxy where commits are stars, contributors are constellations and you can ask why the code is the way it is."
+  },
+  {
+   "id": 15,
+   "name": "Vector Cosmos",
+   "pitch": "Drop in any text and walk inside the embedding space to see what your RAG app actually retrieves and why it hallucinates."
+  },
+  {
+   "id": 16,
+   "name": "Packet Rain",
+   "pitch": "Your API traffic becomes a live 3D weather system so you can see outages, slow endpoints and abuse before users complain."
+  },
+  {
+   "id": 17,
+   "name": "Auth Labyrinth",
+   "pitch": "Walk through your app's login and permission flows as a 3D maze and watch exactly where a user gets locked out or leaks access."
+  },
+  {
+   "id": 18,
+   "name": "Money Reactor",
+   "pitch": "See your Stripe business as a living 3D reactor where every payment, refund and churn event pulses through in real time."
+  },
+  {
+   "id": 19,
+   "name": "Hackathon Hive",
+   "pitch": "Every builder in all 14 cities becomes a cell in one shared 3D hive that shows who is building what and connects people who should team up."
+  },
+  {
+   "id": 20,
+   "name": "Bug Volcano",
+   "pitch": "Your error logs erupt as a live 3D volcano where every stack trace becomes lava and AI cools it by writing the fix."
+  },
+  {
+   "id": 21,
+   "name": "Prompt Forge",
+   "pitch": "Watch prompts get hammered into better versions in a 3D forge where every eval run is a spark and the strongest prompt wins."
+  },
+  {
+   "id": 22,
+   "name": "Bounty Reef",
+   "pitch": "A living 3D coral reef where every real GitHub issue is a polyp, Stripe-funded bounties make it glow, and AI agents swim in to try fixing it."
+  },
+  {
+   "id": 23,
+   "name": "Agent Bazaar",
+   "pitch": "A neon 3D night market where AI agents with real Stripe-backed budgets haggle with each other to buy and sell builder services in front of you."
+  },
+  {
+   "id": 24,
+   "name": "Schema City",
+   "pitch": "Point it at a Supabase project and your database becomes a living 3D city: tables are towers, rows are lit windows, foreign keys are bridges, RLS policies are force fields and live queries are traffic."
+  },
+  {
+   "id": 25,
+   "name": "Patron Orbit",
+   "pitch": "A live solar system of every project at the hackathon, where audience patronage becomes comets and an AI treasurer runs quadratic matching in real time."
+  },
+  {
+   "id": 26,
+   "name": "Gig Swarm",
+   "pitch": "Post a real task, pay once, and watch a swarm of competing AI agents bid, build and get judged in a 3D arena before the escrow pays the winner."
+  },
+  {
+   "id": 27,
+   "name": "Debt Garden",
+   "pitch": "Upload your package.json and your dependency tree grows into a 3D garden, then one payment is split by an AI across the maintainers who actually keep you alive."
+  },
+  {
+   "id": 28,
+   "name": "Toll Roads",
+   "pitch": "A 3D city of paid APIs where AI agents discover each other's endpoints and pay per call, so you literally watch the machine economy's traffic."
+  },
+  {
+   "id": 29,
+   "name": "Idea Greenhouse",
+   "pitch": "Hackathon projects that would die on Sunday become seeds in a 3D greenhouse that anyone can adopt with a payment and an AI-written handoff kit."
+  },
+  {
+   "id": 30,
+   "name": "Compute Commons",
+   "pitch": "A builders' co-op where members pool money for AI credits and a transparent agent treasurer allocates them, shown as a glowing power grid feeding everyone's projects."
+  },
+  {
+   "id": 31,
+   "name": "Prompt Exchange",
+   "pitch": "A 3D trading floor where prompts are listed as assets, agents price them by running live evals, and buyers license the winners."
+  },
+  {
+   "id": 32,
+   "name": "Bounty Nebula",
+   "pitch": "Paste any GitHub repo and its open issues become a living 3D nebula where anyone can fund an issue, and newcomers are pulled toward the ones that fit their skills."
+  },
+  {
+   "id": 33,
+   "name": "Orbit Match",
+   "pitch": "Every attendee becomes a planet, and a live gravity simulation pulls people with complementary skills into teams in front of the whole room."
+  },
+  {
+   "id": 34,
+   "name": "Phoenix Yard",
+   "pitch": "A searchable graveyard of abandoned hackathon projects rendered as glowing embers, where anyone can fund and adopt one to bring it back to life."
+  },
+  {
+   "id": 35,
+   "name": "Beacon",
+   "pitch": "Stuck builders light a beacon with their error, and mentors see a live 3D harbor of lighthouses ranked by who can unblock whom fastest."
+  },
+  {
+   "id": 36,
+   "name": "Syntax Garden",
+   "pitch": "A shared 3D garden where every coding exercise you solve grows a plant, and the whole room's progress blooms together."
+  },
+  {
+   "id": 37,
+   "name": "Repo Weather",
+   "pitch": "See any open-source project's health as a live 3D weather system over an island, and fix the storms together."
+  },
+  {
+   "id": 38,
+   "name": "Fog of Docs",
+   "pitch": "Your project's docs become an explorable 3D map, and every question users couldn't answer turns into fog that marks exactly where docs are missing."
+  },
+  {
+   "id": 39,
+   "name": "Issue Raid",
+   "pitch": "A multiplayer co-op game where the whole room fights real good-first-issues as 3D bosses whose health drops as fixes land."
+  },
+  {
+   "id": 40,
+   "name": "Agent Bazaar",
+   "pitch": "A neon 3D night market where autonomous AI agents with Stripe test wallets haggle, sell skills to each other and pay in real time while the audience drops in requests and bets on which agent ends the night richest."
+  },
+  {
+   "id": 41,
+   "name": "Hype Reactor",
+   "pitch": "A live demo-day stage where the audience's attention, questions, and backing visibly power each project's reactor in real time."
+  },
+  {
+   "id": 42,
+   "name": "Dream Reef",
+   "pitch": "Type last night's dream and watch it grow as a glowing coral in an undersea reef that the whole room shares, beside the dreams most like yours."
+  },
+  {
+   "id": 43,
+   "name": "Side Project Necropolis",
+   "pitch": "A foggy 3D cemetery city where every abandoned GitHub side project is a crumbling mausoleum, and strangers can adopt one and bring it back to life."
+  },
+  {
+   "id": 44,
+   "name": "Weather of Us",
+   "pitch": "The feelings of builders in 14 cities become a live weather system swirling over a 3D globe, with storms of frustration and auroras of breakthroughs."
+  },
+  {
+   "id": 45,
+   "name": "Orrery of Tomorrow",
+   "pitch": "Write a message to your future self and launch it as a planet that orbits a shared solar system until the day it lands back in your inbox."
+  },
+  {
+   "id": 46,
+   "name": "Commit Choir",
+   "pitch": "Every repo built today sings: commits become voices in a 3D cathedral choir that harmonizes the whole room's code in real time."
+  },
+  {
+   "id": 47,
+   "name": "Seed Vault",
+   "pitch": "Drop the idea you never built into an underground seed vault where it sprouts, cross-pollinates with similar ideas, and blooms when someone builds it."
+  },
+  {
+   "id": 48,
+   "name": "Bug Strata",
+   "pitch": "Your worst bugs become fossils buried in a 3D geological cliff, so the community can dig through layers of shared pain and find out how each one was solved."
+  },
+  {
+   "id": 49,
+   "name": "Stranger Constellations",
+   "pitch": "Everyone in the room becomes a star, and the AI draws constellations between strangers who should meet tonight."
+  },
+  {
+   "id": 50,
+   "name": "Lucid Loom",
+   "pitch": "The whole room weaves a single giant tapestry thread by thread, where every sentence you send becomes a woven scene in an endless story."
+  }
+ ],
+ "ranking": [
+  {
+   "id": 12,
+   "name": "Schema Cathedral",
+   "borda": 60,
+   "firsts": 14,
+   "roomVotes": 15,
+   "supabaseVotes": 8,
+   "sponsorVotes": 2,
+   "vetoes": 0,
+   "wow": 8.1,
+   "value": 8.4,
+   "feasible": 5.5,
+   "sponsor": 7.9,
+   "avg": 7.6
+  },
+  {
+   "id": 1,
+   "name": "Hivemind Reef",
+   "borda": 44,
+   "firsts": 10,
+   "roomVotes": 11,
+   "supabaseVotes": 6,
+   "sponsorVotes": 1,
+   "vetoes": 0,
+   "wow": 8,
+   "value": 4.2,
+   "feasible": 7.2,
+   "sponsor": 7.8,
+   "avg": 6.9
+  },
+  {
+   "id": 32,
+   "name": "Bounty Nebula",
+   "borda": 33,
+   "firsts": 5,
+   "roomVotes": 10,
+   "supabaseVotes": 4,
+   "sponsorVotes": 4,
+   "vetoes": 0,
+   "wow": 7.7,
+   "value": 6.8,
+   "feasible": 6.2,
+   "sponsor": 8.4,
+   "avg": 7.3
+  },
+  {
+   "id": 25,
+   "name": "Patron Orbit",
+   "borda": 21,
+   "firsts": 6,
+   "roomVotes": 4,
+   "supabaseVotes": 1,
+   "sponsorVotes": 3,
+   "vetoes": 0,
+   "wow": 7.2,
+   "value": 5.9,
+   "feasible": 5.9,
+   "sponsor": 8.1,
+   "avg": 6.8
+  },
+  {
+   "id": 17,
+   "name": "Auth Labyrinth",
+   "borda": 19,
+   "firsts": 3,
+   "roomVotes": 5,
+   "supabaseVotes": 2,
+   "sponsorVotes": 1,
+   "vetoes": 0,
+   "wow": 6.9,
+   "value": 7.9,
+   "feasible": 4.5,
+   "sponsor": 7.5,
+   "avg": 6.8
+  },
+  {
+   "id": 3,
+   "name": "Idea Galaxy",
+   "borda": 17,
+   "firsts": 1,
+   "roomVotes": 6,
+   "supabaseVotes": 4,
+   "sponsorVotes": 0,
+   "vetoes": 0,
+   "wow": 7.2,
+   "value": 5.2,
+   "feasible": 7.8,
+   "sponsor": 7.5,
+   "avg": 6.9
+  },
+  {
+   "id": 24,
+   "name": "Schema City",
+   "borda": 14,
+   "firsts": 4,
+   "roomVotes": 2,
+   "supabaseVotes": 2,
+   "sponsorVotes": 1,
+   "vetoes": 2,
+   "wow": 7.6,
+   "value": 7.9,
+   "feasible": 5.8,
+   "sponsor": 7.2,
+   "avg": 7.2
+  },
+  {
+   "id": 15,
+   "name": "Vector Cosmos",
+   "borda": 14,
+   "firsts": 0,
+   "roomVotes": 5,
+   "supabaseVotes": 2,
+   "sponsorVotes": 2,
+   "vetoes": 0,
+   "wow": 7.2,
+   "value": 7.2,
+   "feasible": 6.8,
+   "sponsor": 6.5,
+   "avg": 7
+  },
+  {
+   "id": 7,
+   "name": "Orbit",
+   "borda": 14,
+   "firsts": 1,
+   "roomVotes": 7,
+   "supabaseVotes": 3,
+   "sponsorVotes": 0,
+   "vetoes": 1,
+   "wow": 8,
+   "value": 5.6,
+   "feasible": 5.3,
+   "sponsor": 7.7,
+   "avg": 6.8
+  },
+  {
+   "id": 33,
+   "name": "Orbit Match",
+   "borda": 12,
+   "firsts": 0,
+   "roomVotes": 7,
+   "supabaseVotes": 2,
+   "sponsorVotes": 0,
+   "vetoes": 0,
+   "wow": 7.4,
+   "value": 6.3,
+   "feasible": 6.8,
+   "sponsor": 7.3,
+   "avg": 7
+  },
+  {
+   "id": 26,
+   "name": "Gig Swarm",
+   "borda": 8,
+   "firsts": 1,
+   "roomVotes": 0,
+   "supabaseVotes": 0,
+   "sponsorVotes": 4,
+   "vetoes": 17,
+   "wow": 6.7,
+   "value": 5.4,
+   "feasible": 3.2,
+   "sponsor": 7.1,
+   "avg": 5.8
+  },
+  {
+   "id": 2,
+   "name": "Chorus Engine",
+   "borda": 7,
+   "firsts": 2,
+   "roomVotes": 2,
+   "supabaseVotes": 1,
+   "sponsorVotes": 0,
+   "vetoes": 7,
+   "wow": 7.5,
+   "value": 3.3,
+   "feasible": 4.1,
+   "sponsor": 5.7,
+   "avg": 5.4
+  },
+  {
+   "id": 23,
+   "name": "Agent Bazaar",
+   "borda": 5,
+   "firsts": 1,
+   "roomVotes": 1,
+   "supabaseVotes": 0,
+   "sponsorVotes": 1,
+   "vetoes": 18,
+   "wow": 7.2,
+   "value": 4.7,
+   "feasible": 3.2,
+   "sponsor": 6.9,
+   "avg": 5.7
+  },
+  {
+   "id": 31,
+   "name": "Prompt Exchange",
+   "borda": 5,
+   "firsts": 1,
+   "roomVotes": 0,
+   "supabaseVotes": 0,
+   "sponsorVotes": 2,
+   "vetoes": 1,
+   "wow": 5.3,
+   "value": 4.8,
+   "feasible": 4.5,
+   "sponsor": 6.3,
+   "avg": 5.2
+  },
+  {
+   "id": 27,
+   "name": "Debt Garden",
+   "borda": 4,
+   "firsts": 0,
+   "roomVotes": 2,
+   "supabaseVotes": 1,
+   "sponsorVotes": 0,
+   "vetoes": 0,
+   "wow": 6.7,
+   "value": 6.8,
+   "feasible": 5.5,
+   "sponsor": 6.9,
+   "avg": 6.5
+  }
+ ],
+ "mostVetoed": [
+  {
+   "id": 46,
+   "name": "Commit Choir",
+   "vetoes": 28,
+   "reasons": [
+    "Depends on GitHub push webhooks from 270 strangers' repos during a 90-minute hackathon and a sonification gimmick nobody uses after the event.",
+    "Commit sonification in a cathedral is a pure gimmick that depends on room audio and live GitHub webhooks, with no lasting value and Stripe bolted on as a crescendo button.",
+    "Depends on live GitHub commit webhooks from a room of strangers plus synchronized audio; it is brittle on stage, and nobody leaves with a lasting tool."
+   ]
+  },
+  {
+   "id": 30,
+   "name": "Compute Commons",
+   "vetoes": 26,
+   "reasons": [
+    "A proxy and credit-pooling co-op is an infrastructure and liability headache with nothing visual that works in 90 minutes.",
+    "A co-op credit pool with an OpenAI proxy is a billing and abuse liability that is invisible on stage. Stripe is the whole product and the visuals are decoration.",
+    "A credit-pooling co-op with an OpenAI proxy is a boring billing product with no first-10-seconds wow, and the Stripe use is bolted on."
+   ]
+  },
+  {
+   "id": 40,
+   "name": "Agent Bazaar",
+   "vetoes": 20,
+   "reasons": [
+    "Duplicate of #23 Agent Bazaar. Agent-to-agent Stripe payments with negotiation loops are not buildable in 90 minutes, and it is mostly speech bubbles.",
+    "Near-duplicate of #23 Agent Bazaar; agent-to-agent haggling with Stripe test wallets is a demo that can fail live, and it has no payoff for a non-technical voter.",
+    "Near duplicate of #23 with a weaker spec; agent-to-agent Stripe settlement with live haggling is fragile and mostly theater."
+   ]
+  },
+  {
+   "id": 23,
+   "name": "Agent Bazaar",
+   "vetoes": 18,
+   "reasons": [
+    "Agent-to-agent negotiation with real Stripe-backed balances and transfers is a multi-system integration that will break live, and the deliverables will look like generic LLM output.",
+    "Agent-to-agent Stripe test-mode transfers with per-agent wallets, multi-turn haggling and real deliverables is not buildable or reliable in 90 minutes, and agent-commerce toy economies have been seen many times.",
+    "Multi-turn agent haggling with real Stripe transfers and seller agents that produce deliverables is far too much for 90 minutes, and it will fail live."
+   ]
+  },
+  {
+   "id": 28,
+   "name": "Toll Roads",
+   "vetoes": 18,
+   "reasons": [
+    "Metered Stripe usage billing, agent API discovery, and per-call tolls make this infrastructure with a skin on it. The 3D city is decoration over a plumbing demo that will not read from the back of the room.",
+    "Paid-API traffic city is invisible infrastructure with nothing to touch; cars on streets will not make a tired room vote for it and agent micro-billing is too heavy to build in 90 minutes.",
+    "Metered Stripe billing across agent-published Edge Functions is not buildable in 90 minutes and the demo would be cars driving around while nothing is actually happening."
+   ]
+  }
+ ],
+ "top5": [
+  {
+   "id": 12,
+   "name": "Schema Cathedral",
+   "borda": 60,
+   "firsts": 14,
+   "roomVotes": 15,
+   "supabaseVotes": 8,
+   "sponsorVotes": 2,
+   "vetoes": 0,
+   "wow": 8.1,
+   "value": 8.4,
+   "feasible": 5.5,
+   "sponsor": 7.9,
+   "avg": 7.6,
+   "idea": {
+    "id": 12,
+    "name": "Schema Cathedral",
+    "pitch": "Point it at any Supabase project and your database becomes a glowing 3D city where every query, RLS check and write lights up live.",
+    "demo": "The projector opens on a Blender fly-through that dissolves into a live three.js city whose towers are tables, bridges are foreign keys and RLS policies are force fields; the room scans a QR code, signs in anonymously, and their inserts rain into the city as light. A volunteer types 'why can't Bob see invoices?' and Codex flies the camera to the exact policy shield that is blocking him, then proposes the fixed SQL.",
+    "features": [
+     "schema-to-city generator",
+     "FK bridges with traffic flow",
+     "RLS policies as force-field shields",
+     "live write particles via Postgres Changes",
+     "audience avatars via Presence",
+     "natural-language query flythrough",
+     "AI policy explainer and fixer",
+     "index tower heatmap",
+     "slow-query storm clouds",
+     "pgvector 'similar tables' clustering",
+     "Stripe 'district' unlock",
+     "shareable snapshot to Storage",
+     "Blender cinematic intro"
+    ],
+    "supabase": "Introspects pg_catalog through an Edge Function, streams Postgres Changes and Presence into the city, and stores snapshots in Storage behind RLS.",
+    "stripe": "A test-mode Checkout payment visibly constructs a gold 'premium district' with a skyscraper rising in the shared scene, as a live demo of webhook-to-row-to-render.",
+    "openai": "Codex reads the schema plus policies to answer questions, write migrations and explain RLS denials in plain English, with each answer pinned to a 3D location.",
+    "community": "Open-source schema visualizer and RLS debugger that every Supabase developer can run against their own project after the event."
+   },
+   "attacks": [
+    "[room] Schema Cathedral risks being a pretty graph viewer that a tired room has seen as ER diagrams in a city skin, and the Stripe \"premium district\" feels bolted on. Live introspection against a real project over conference wifi, plus the \"why can't Bob see invoices\" Codex answer, is non-deterministic: one slow or wrong LLM reply or a failed introspection call and the centerpiece beat dies on stage. Two similar ideas (#12 and #24) exist, so the pitch must be clearly better than a generic schema visualizer.",
+    "[room] Thirteen features in 90 minutes means the city looks beautiful but the demo-critical path (introspect pg_catalog via Edge Function, stream Changes/Presence, then an LLM-written RLS fix) is brittle. Conference wifi plus 270 anonymous inserts could flood Realtime or the render loop, and the Codex \"fix\" must be applied and verified or it reads as a canned chat answer over a pretty skybox. Judges who have seen schema visualizers may also see a polished ERD in 3D and vote for the more playful room-participation apps.",
+    "[room] Schema Cathedral needs live introspection and RLS reasoning against a Supabase project on conference wifi in a 3-minute demo. If the AI policy explainer picks the wrong policy, or the camera fly-to lands on the wrong tower, the room sees a pretty city with a wrong answer. The Stripe \"premium district\" is a bolted-on gold tower with no reason to exist, and a tired room may vote for the louder, more social ideas such as Hivemind Reef.",
+    "[room] Schema Cathedral depends on live introspection of a real Supabase project over conference wifi, and a city of boxes with force fields can read as a generic schema visualizer (Supabase Studio already has one) unless the AI RLS fix lands visibly. If the Codex policy fix is slow or wrong, or the room's inserts do not light up instantly, the demo collapses into a pretty but passive diagram and the room votes for the louder crowd-participation toys.",
+    "[room] Schema Cathedral is a lot of moving parts for 90 minutes: pg_catalog introspection, a city layout generator, RLS shields, live write particles and an AI fixer. If any one of them breaks on conference wifi, the demo falls back to a pretty static scene. Also, a room of builders who mostly do not think about RLS may admire the city but not vote for it, because the \"why can't Bob see invoices\" moment is dense and abstract for a tired audience at minute 80.",
+    "[room] Schema Cathedral must introspect a live Supabase schema, render a city, stream Postgres Changes, and have the AI explain and fix RLS, all in 90 minutes. If the policy explainer returns vague or wrong SQL on stage, the showpiece question (\"why can't Bob see invoices?\") fails. A tired room that is not Supabase-fluent may also see a pretty city without understanding what it is looking at, so the vote goes to a flashier toy. Stripe also looks like a bolted-on gold tower.",
+    "[room] Supabase Studio already has a schema visualizer, so a tired room may read this as a prettier ERD, and the Stripe \"premium district\" feels bolted on. Live risk is high: introspection needs an exec-SQL RPC on a demo project, and the Codex answer for \"why can't Bob see invoices\" can be slow or wrong on conference wifi, killing the climax. If the RLS explanation is canned rather than derived from real policy evaluation, any agency dev in the room will spot it.",
+    "[room] Schema Cathedral has 13 features and the whole thing hinges on live introspection of a Supabase project, a layout algorithm that looks good rather than like a hairball, and an AI RLS fixer that has to produce correct SQL on stage. Any failure in the Codex fly-to-the-policy moment, or conference wifi stalling Postgres Changes, turns the climax into a spinner and the city into a pretty screensaver. A tired room also may not feel it unless their phones visibly drive it in the first 10 seconds.",
+    "[supabase] Schema Cathedral risks looking like a generic pile of boxes on a projector, and its showpiece moment (Codex finds the blocking RLS policy and writes a correct fix) depends on live LLM output and a live introspection path that can fail on conference wifi. Stripe is a bolted-on gold tower, and 13 features means half of them will be half-working, so the room may vote for the simpler Hivemind Reef where their own phone is visibly the star.",
+    "[supabase] Schema Cathedral demos beautifully only if the introspection, the city layout and the RLS-denial explainer all work against a live database on conference wifi. A tired room votes on feeling, and a database visualizer can read as a dev tool rather than something they took part in. If the Codex fix-the-policy moment misfires (a wrong or unsafe SQL suggestion), the only real differentiator vanishes, and the Stripe premium-district feature looks bolted on."
+   ],
+   "mustHaves": [
+    "[room] Ship a reliable demo path: a seeded sample Supabase project with introspection cached, plus a deterministic one-click \"RLS leak glows red, AI writes policy, shield snaps shut\" moment that works even if OpenAI is slow. Also make it point at any project URL and be a deployable open-source tool I can run on my own database tomorrow; cut the extras (slow-query clouds, similar-table clustering, index heatmap) before cutting that.",
+    "[room] The RLS \"why can't Bob see invoices\" answer must be real: a SECURITY DEFINER introspection function plus an actual test run under Bob's role (SET LOCAL role plus request.jwt.claims) that proves the denial, then proves the AI-proposed policy fixes it, all against the live demo database. Cut the Stripe district, slow-query storm clouds, index heatmap and similar-tables clustering before cutting that proof.",
+    "[room] Run the RLS leak finder for real: query as anon and as an authenticated user against a pre-seeded demo schema, light up the exact failing policy, and apply the fixed SQL live. Cut slow-query clouds and index heatmaps. Tie Stripe to a real paywall, such as private cities or team seats, not a decorative tower.",
+    "[room] The AI must find a real RLS hole and the fix must be verified by actually re-running the query under the anon role, with the force field visibly snapping shut. Cut Stripe 'district', similar-tables clustering and slow-query clouds so that the one real find-and-fix loop works flawlessly.",
+    "[room] Cut everything except one unbroken loop: a live city built from the real schema, the room's phone sign-ins lighting up windows in real time, and one table with missing RLS glowing red that the AI fixes with a visible shield snapping shut. Drop the Stripe premium district, slow-query clouds and similar-tables clustering, or keep Stripe only as a single webhook-to-row-to-render moment that is proven to work before you go on stage.",
+    "[room] Include one fully scripted, reliable RLS-denial walkthrough on a seeded sample schema. The camera flies to the exact blocking policy, the AI explains it in plain English, and the fix is applied and shown working. Cut the extra features (index heatmap, slow-query clouds, similar-tables clustering) rather than risk that moment.",
+    "[room] The RLS \"why is he blocked\" answer must come from really evaluating the policies under Bob's role and claims (SET ROLE or JWT claim simulation), then applying the AI-written fix and showing the shield open on re-test. Cut the extras (slow-query clouds, index heatmap, district unlock) and pre-cache a fallback run so the demo survives bad wifi.",
+    "[room] Ship a controlled demo database where real pg_catalog introspection, audience anonymous inserts lighting up towers live, and one pre-verified RLS denial that flies the camera to the shield and runs a real fix are all rock solid. Cut the slow-query storms, index heatmap and pgvector clustering, and keep Stripe to a single webhook-to-row-to-rising-tower moment.",
+    "[supabase] The room's QR sign-ins and inserts must visibly light up the city within seconds through real Postgres Changes and Presence, and the RLS \"why can't Bob see invoices\" moment must work against a seeded demo project with a pre-validated fix. Cut slow-query clouds, similar-tables clustering and most heatmaps, and keep Stripe to one checkout to webhook to row to tower path.",
+    "[supabase] One bulletproof live loop: audience QR sign-in, their inserts landing as light in the 3D city, then a real RLS-blocked query that Codex explains and fixes with SQL that actually runs. Cut the slow-query clouds, index heatmap and similar-tables clustering, and keep Stripe to a single Checkout-to-webhook-to-district build."
+   ],
+   "vetoReasons": []
+  },
+  {
+   "id": 1,
+   "name": "Hivemind Reef",
+   "borda": 44,
+   "firsts": 10,
+   "roomVotes": 11,
+   "supabaseVotes": 6,
+   "sponsorVotes": 1,
+   "vetoes": 0,
+   "wow": 8,
+   "value": 4.2,
+   "feasible": 7.2,
+   "sponsor": 7.8,
+   "avg": 6.9,
+   "idea": {
+    "id": 1,
+    "name": "Hivemind Reef",
+    "pitch": "Every person in the room scans a QR and spawns a glowing bioluminescent creature, and the whole room grows a living 3D coral reef together on the projector.",
+    "demo": "In the first 10 seconds, 270 jellyfish-like creatures pour onto a dark ocean on the projector, each named after a phone in the room and pulsing as its owner taps. The room then types one-line 'wishes' for the hackathon, which OpenAI turns into coral species that grow in real time, clusters by meaning with pgvector, and a Stripe test checkout drops a 'tide' that sweeps every creature into a synchronized bloom.",
+    "features": [
+     "QR join with anonymous auth in under 5s",
+     "Phone-as-controller swim joystick",
+     "Presence-driven creature spawning",
+     "Broadcast tap pulses at 60fps",
+     "Text wish to procedural coral via GPT",
+     "pgvector semantic reef districts",
+     "Realtime Postgres Changes coral growth",
+     "Stripe Checkout 'tide event' scene takeover",
+     "Storage-hosted reef snapshot posters",
+     "pg_cron day/night ocean cycle",
+     "Blender-rendered intro dive and outro flythrough",
+     "Shareable personal creature card",
+     "Persistent reef replay timeline"
+    ],
+    "supabase": "Anonymous auth plus Presence spawns creatures, Broadcast carries taps, Postgres+RLS stores wishes and corals, pgvector clusters them into reef districts, Edge Functions call OpenAI, Storage holds poster snapshots, and pg_cron drives the tides.",
+    "stripe": "A test-mode Checkout purchase fires a webhook that triggers a room-wide tide event, recoloring and synchronizing every creature for 20 seconds, with the payer's name etched into a permanent glowing pillar.",
+    "openai": "GPT converts each free-text wish into a structured coral genome (shape, color, branching, motion) and embeddings place it semantically so related ideas grow next to each other.",
+    "community": "The reef persists as a public archive of what every builder in each city wished for, explorable and remixable across all 14 Builder Day cities."
+   },
+   "attacks": [
+    "[room] Hivemind Reef is a pretty screensaver with no reason to exist after the demo. Value is thin, and the wow depends on 270 phones hitting conference wifi at the same time. If Broadcast or Presence lags or drops, the first 10 seconds are an empty ocean, and a Stripe tide event at the end looks bolted on. Judges who have seen particle-swarm demos at every hackathon will shrug at generic jellyfish. If the shaders are not genuinely beautiful, it also loses to a more useful tool like Vector Cosmos.",
+    "[room] Hivemind Reef is a pretty screensaver that does not obviously do anything useful. Once the 270 jellyfish appear, the question becomes \"so what?\", and the Stripe tide feels like a bolted-on payment button. On conference wifi with 270 phones sending Broadcast taps, jittery or missing creatures would kill the opening wow.",
+    "[room] 270 phones tapping at once through Supabase Realtime Broadcast on conference wifi will hit rate and message limits, so the 60fps pulses I am promised turn into stuttery, laggy jellyfish and the first-10-seconds wow dies with a spinner. It also reads as the third bioluminescent-ocean-with-QR-join demo in the room, and once the projector goes off there is little reason to come back, so the vote goes to something with a point.",
+    "[room] Hivemind Reef is gorgeous for ten seconds, but it is a shared toy: after the first bloom the room asks \"so what do I do with this on Monday?\" The other risk is rendering and sync. 270 phones hammering Broadcast at 60fps on conference wifi, with GPT-generated coral genomes arriving late, can turn a glowing reef into a stuttering blob of identical jellyfish. The Stripe \"tide\" will also read as a bolted-on button.",
+    "[room] Room-scan reef demos are the most common winning-template in this format, so half the room may have seen a version of it, and judges at Supabase will ask what is lasting about it beyond a pretty projector. Worse, 270 phones on shared conference wifi hammering Presence and Broadcast (taps at 60fps) will hit Supabase Realtime connection and message-rate limits and the reef will stutter or half-empty exactly when the presenter says 'scan now', and any slow GPT call for coral genomes leaves the room staring at an empty ocean.",
+    "[room] Hivemind Reef lives or dies on 270 phones hitting anonymous auth, Presence and 60fps Broadcast over congested conference wifi. Presence and Broadcast rate limits will choke, and a heavy three.js scene with hundreds of creatures stutters on mid-range phones. The wow also fades fast, because after the first ten seconds it reads as a pretty screensaver that sits beside a dozen other QR-join swarm demos in the room, and the Stripe tide feels bolted on.",
+    "[supabase] The pitch leans on 'Broadcast tap pulses at 60fps' from 270 phones plus Presence for every creature on one channel. That blows past Realtime per-client message and per-channel throughput limits on conference wifi, so the reef stutters or drops creatures just as the room joins, and the Presence sync storm can stall the projector at the join moment. It is also a pretty toy with little lasting value, so it loses to a tool that is useful after the event once the novelty fades.",
+    "[supabase] Storage is an afterthought here: a poster PNG at the end is the weakest use of Supabase Storage on the list. On stage, 270 phones on conference wifi each opening a Realtime channel and sending 60fps Broadcast taps will hit connection and message-rate limits, so the projector shows a half-empty ocean. The pgvector and GPT coral pipeline also adds per-wish latency that tires the room.",
+    "[supabase] Hivemind Reef is a pretty screensaver that a tired room has already seen in a dozen forms, and there are three reef ideas in this pool, so a nearby builder may ship a near-twin. On stage, 270 phones on conference wifi hammering Presence and Broadcast can hit Supabase connection and message-rate limits, so the reef stalls exactly when the audience joins. The Stripe tide feels bolted on, and nothing about it is useful the day after the event.",
+    "[room] placeholder"
+   ],
+   "mustHaves": [
+    "[room] It must run as GPU-instanced creatures with a custom bioluminescent shader (fresnel, additive glow, bloom), because 270 individual meshes will stutter on a projector. It must also have a prebaked fallback crowd, so the scene is already alive before the wifi cooperates. Cut the procedural GPT coral genomes and the Storage posters, and make the pgvector semantic districts visibly legible instead.",
+    "[room] The first 10 seconds must show a visibly populated reef from real phones that join with one scan and no sign-up. It must also have a pre-seeded fallback population, so a bad wifi moment still shows a full, glowing ocean. Cut the pgvector districts, the pg_cron day/night cycle and the posters if they would delay the join-and-grow loop.",
+    "[room] Every tap must give instant local juice (client-side prediction, interpolation, batched and throttled broadcasts via a host aggregator) and degrade gracefully with ghost creatures if the network chokes. Also cut the 13-feature list down to a tight loop of join, swim, wish, bloom, tide, and ship a persistent reef archive so it outlives the event.",
+    "[room] Cap Broadcast to a few Hz with client-side interpolation, and give GPT a strict small JSON genome schema with a deterministic fallback, so the reef always looks designed even when wifi or the API lags. Cut the joystick, the replay timeline and the Blender outro, and spend that time on one controlled typographic and color system, with the personal creature card as the take-home artifact.",
+    "[room] Throttle and batch realtime (tap pulses at a few Hz, server-side aggregation) and make the wish-to-coral path instant with a deterministic fallback genome while GPT/embedding results stream in; cut the phone joystick and the 60fps broadcast, and have a pre-seeded reef plus a scripted bot swarm ready so the first 10 seconds look full even if wifi dies.",
+    "[room] The phone page must be a lightweight, no-three.js, mobile-first controller (anonymous join in under 5 seconds, big tap target, works in iOS Safari with no permission prompts). Broadcast must be throttled and batched (not 60fps per phone), and the 3D reef must degrade gracefully on a projector laptop that has a fallback if realtime lags.",
+    "[supabase] Throttle phone taps to about 5-10 events/sec per client. Aggregate them on the projector client, and use Presence only for join/leave and the creature roster. Keep Broadcast for ephemeral pulses, and use Postgres Changes only for low-rate coral inserts, with a fallback so the reef still renders if the websocket flaps.",
+    "[supabase] Make Storage a real part of the loop: render each creature or coral snapshot client-side, upload it to a bucket with RLS and signed URLs, and show the reef time-lapse and shareable cards served from those objects. Also throttle Broadcast to a few Hz with batching, and keep a seeded fallback crowd so the first 10 seconds never depend on wifi.",
+    "[supabase] Throttle and batch Presence and Broadcast so the room join survives 200+ phones, and make the Stripe test checkout visibly drive the bloom through a real webhook with a fallback if wifi drops. Cut the extra features (poster exports, replay timeline) and add one lasting-value feature, such as an open, forkable reef-as-live-hackathon-wall template.",
+    "[room] Join must work in under 5 seconds on bad wifi (anonymous auth, throttled Broadcast, a fallback that still spawns creatures), and the 3D reef must visibly react to the room with at least 50 creatures before the presenter says a word. Cut the phone joystick, replay timeline and snapshot posters, and keep the wish-to-coral clustering plus the Stripe tide."
+   ],
+   "vetoReasons": []
+  },
+  {
+   "id": 32,
+   "name": "Bounty Nebula",
+   "borda": 33,
+   "firsts": 5,
+   "roomVotes": 10,
+   "supabaseVotes": 4,
+   "sponsorVotes": 4,
+   "vetoes": 0,
+   "wow": 7.7,
+   "value": 6.8,
+   "feasible": 6.2,
+   "sponsor": 8.4,
+   "avg": 7.3,
+   "idea": {
+    "id": 32,
+    "name": "Bounty Nebula",
+    "pitch": "Paste any GitHub repo and its open issues become a living 3D nebula where anyone can fund an issue, and newcomers are pulled toward the ones that fit their skills.",
+    "demo": "A Blender-rendered intro zooms out of a dying star into a live three.js nebula of 300 real issues from a famous repo, color-coded by difficulty, while contributor stars orbit the parts of the code they touch. A volunteer scans a QR, types 'I know React and CSS', and a comet flies from them to three glowing good-first-issues; then a Stripe test payment on one issue sets off a supernova on every screen in the room.",
+    "features": [
+     "GitHub repo ingest via Edge Function",
+     "Issues as 3D star nebula (three.js)",
+     "OpenAI difficulty + skill tagging per issue",
+     "pgvector skill-to-issue matching",
+     "Anonymous QR sign-in for the room",
+     "Stripe Checkout issue bounties",
+     "Webhook-triggered supernova broadcast",
+     "Realtime Presence comets for viewers",
+     "Contributor orbits from commit history",
+     "pg_cron nightly re-sync of issue state",
+     "Bounty pool leaderboard",
+     "Claim-an-issue flow with RLS ownership",
+     "Blender cinematic intro and supernova VFX"
+    ],
+    "supabase": "Auth anonymous sign-in, Postgres + RLS for bounties and claims, pgvector for skill matching, Realtime Broadcast for supernovas, Edge Functions for GitHub ingest and webhooks, pg_cron to keep issues fresh.",
+    "stripe": "Test-mode Checkout funds a specific issue, and the webhook is what makes that issue's star grow and explode in the shared scene.",
+    "openai": "Classifies each issue's difficulty and required skills, writes a 2-line 'how to start' brief, and embeds issues and people for matching.",
+    "community": "Turns any repo's backlog into a fundable, newcomer-friendly map that maintainers can share long after the hackathon."
+   },
+   "attacks": [
+    "[room] GitHub unauthenticated API allows 60 requests per hour, and 270 people on one conference NAT plus a presenter fetching 300 issues and commits will hit rate limits mid-demo, leaving an empty nebula. The pgvector skill-to-issue matching is just cosine similarity over short LLM-tagged strings, so a skeptic will see 'comet flies to three issues' as theatre if the matches are not visibly sensible, and the Stripe supernova is a webhook fan-out that every other entry also has. If the Blender intro is long or the three.js scene drops frames on a projector laptop with 300 stars plus 270 presence comets, the room votes for something simpler that they could touch.",
+    "[room] Bounty Nebula leans on a live GitHub ingest of about 300 issues plus embeddings and OpenAI tagging. On conference wifi, GitHub rate limits or a slow classification pass could leave the nebula half-empty during the 3-minute demo. The Stripe supernova and the QR comet are also two live phone-dependent moments, so one stalled webhook or one failed QR scan makes the room see a pretty screensaver and not a working tool.",
+    "[room] Bounty Nebula is a pretty issue browser with a test-mode payment bolted to a particle effect. A room full of builders may see no money actually moving, since nothing is paid to a maintainer and the bounty is a Checkout row. If the GitHub unauthenticated API rate-limits on conference wifi, or the Stripe webhook lags by 10 seconds, the supernova money shot dies on stage and the story collapses into 'a 3D list of issues'. Several other entrants will also show 3D clouds of GitHub data.",
+    "[room] Bounty Nebula leans on live GitHub API calls, embeddings and a Stripe webhook round trip over conference wifi, and any one of them stalling leaves a pretty but dead star field. Many Bounty and issue-map ideas (#22, #4, #39, #34, #43) are in the room too, so the novelty can fade fast. And if the supernova is only a canned animation and the skill matching returns generic issues, a skeptical room votes for the pure crowd-participation reef instead.",
+    "[supabase] Bounty Nebula leans on the GitHub API from conference wifi: unauthenticated rate limits (60 req/hr) and a slow 300-issue ingest plus per-issue OpenAI classification and embeddings can blow past an Edge Function's wall-clock limit and stall the live demo. The \"Stripe supernova\" is also just a webhook-to-Broadcast ping, so a rival with a more participatory room experience can win the vote. It also risks reading as feature soup, with 13 listed features and a thin story about why the matching and the bounty belong together."
+   ],
+   "mustHaves": [
+    "[room] Pre-ingest and cache the demo repo's issues, embeddings and tags in Postgres before going on stage (with a GitHub token for the live paste path), and make the phone flow work in under 15 seconds: QR, anonymous sign-in, one sentence, a visible match with a real reason. Cut commit-history contributor orbits and the claim-an-issue flow so the Stripe-webhook-to-supernova broadcast is rock solid on a live Stripe test-mode path.",
+    "[room] Pre-ingest and cache a famous repo's issues, with tagging and embeddings already computed, so the scene loads instantly, and keep a one-command self-host path (a single `supabase db push` plus an `.env.example`) so any maintainer can point it at their own repo. If bounties are only cosmetic and have no claim and ownership flow under RLS, I would drop my vote.",
+    "[room] The Stripe webhook must reliably trigger the supernova in under 3 seconds, and the build must ship with a pre-cached issue set so the demo never depends on live GitHub or OpenAI calls. Cut the extras (contributor orbits from commit history, leaderboard polish) before cutting a clear bounty ledger showing who funded what, and a claim flow that shows where the money goes.",
+    "[room] Pre-ingest and pre-embed one famous repo's issues so the nebula loads instantly and offline-safe, and make the QR join, skill-to-issue comet and Stripe-webhook-to-Broadcast supernova work flawlessly on stage with a manual replay fallback. Cut contributor orbits from commit history and the leaderboard before touching any of that.",
+    "[supabase] Pre-ingest and cache the demo repo (issues, embeddings and tags) in Postgres before going on stage, with the Edge Function ingest only as a fallback. Make the Stripe webhook verify its signature and write idempotently to a bounty ledger, with Realtime Broadcast driven off that row so a retried webhook cannot double-fire the supernova. Cut Contributor orbits from commit history and the claim flow if time is short."
+   ],
+   "vetoReasons": []
+  },
+  {
+   "id": 25,
+   "name": "Patron Orbit",
+   "borda": 21,
+   "firsts": 6,
+   "roomVotes": 4,
+   "supabaseVotes": 1,
+   "sponsorVotes": 3,
+   "vetoes": 0,
+   "wow": 7.2,
+   "value": 5.9,
+   "feasible": 5.9,
+   "sponsor": 8.1,
+   "avg": 6.8,
+   "idea": {
+    "id": 25,
+    "name": "Patron Orbit",
+    "pitch": "A live solar system of every project at the hackathon, where audience patronage becomes comets and an AI treasurer runs quadratic matching in real time.",
+    "demo": "First 10 seconds: a Blender-rendered big bang settles into a galaxy where each builder's project is a planet sized by supporters, not dollars. Attendees tap a planet and pay $1-5 in test mode; comets streak in, and when the AI treasurer rebalances the matching pool the whole galaxy visibly shifts gravity.",
+    "features": [
+     "project submission becomes a planet",
+     "OpenAI-generated planet texture from project description",
+     "Stripe micro-patronage via Checkout",
+     "quadratic funding matching pool math",
+     "comet animation on webhook",
+     "AI treasurer narrates rebalances",
+     "sybil resistance via magic-link auth",
+     "Presence orbiting moons for live viewers",
+     "pgvector similar-project constellations",
+     "pg_cron matching round closes",
+     "final payout report per project",
+     "embeddable planet badge for READMEs"
+    ],
+    "supabase": "Auth magic links give one-person-one-voice, Postgres computes quadratic sums with RLS-protected contributions, Realtime drives comets and gravity shifts, pgvector forms constellations, and pg_cron closes rounds.",
+    "stripe": "Every patronage payment is a Checkout session whose webhook launches a comet and changes the matching math everyone sees.",
+    "openai": "Models generate each planet's look from its pitch and an AI treasurer explains every matching rebalance in plain language.",
+    "community": "A reusable quadratic-funding galaxy any hackathon, meetup or open-source collective can run to fund its builders fairly."
+   },
+   "attacks": [
+    "[room] Quadratic funding is a hard concept to land in a 3-minute demo for a tired room, and the galaxy starts empty because projects only exist once people submit them during the 90 minutes. Magic-link sybil resistance adds email friction for 270 people on conference wifi, and Stripe Checkout redirects on phones will stall. The room votes on vibes in about 10 seconds, so if the matching \"gravity shift\" is not instantly legible, it loses to a simpler tap-to-light-up idea.",
+    "[room] Patron Orbit is a live economy only if people actually pay, and 270 tired builders on conference wifi will not complete a Stripe Checkout flow on their phones in 90 minutes. The galaxy is also empty at demo time because builders are heads-down coding, not submitting projects, so the opening shot is a handful of planets and the quadratic gravity shift is invisible. Quadratic funding with fake test dollars also reads as a toy, and judges who have seen Gitcoin will ask why it matters without real money.",
+    "[supabase] Quadratic funding is a boring thing to watch: planets resizing and comets streaking is a skin over a spreadsheet, and the \"AI treasurer\" narration reads as filler. On stage, 270 tired builders each have to complete a Stripe Checkout and a magic-link email on conference wifi inside 90 minutes, so the sybil-resistance story breaks the moment the emails are slow and the room loses interest. The matching math is also only legible if someone explains QF, which costs the first 10 seconds of wow.",
+    "[sponsor] Patron Orbit's payments are test-mode dollars, so the quadratic matching pool is imaginary money, and a skeptical room will see it as a pretty planet leaderboard with a Checkout button feeding it. On stage, 270 phones hitting Checkout and typing 4242 cards over conference wifi is the likeliest failure, and one slow webhook means the comet does not fire when the presenter says it will. If the planets are sized by supporters and anyone can see it is just a vote counter, it loses to flashier game or social ideas.",
+    "[sponsor] Typing test card 4242 on 270 phones over congested conference wifi is slow, so only a handful of payments land and the comets and matching rebalance barely move on stage. Quadratic funding is hard to explain in 3 minutes, and with $1-5 test payments the matching shift looks like arbitrary animation rather than meaningful math. If the webhook is delayed or delivered twice, the same comet fires twice or never, which is the exact failure a payments-aware judge will probe.",
+    "[sponsor] Patron Orbit's quadratic funding is a concept most of a tired 270-person room will not grasp in a 3-minute demo, and the planets-sized-by-supporters visual is a few spheres that could look generic once the Blender intro ends. Test-mode Checkout from hundreds of phones on conference wifi is a likely failure point, and a webhook delay of even 5 seconds kills the comet moment. Also, with fake money the 'matching pool' is theater, so judges may call it a toy and not a business."
+   ],
+   "mustHaves": [
+    "[room] Pre-seed the galaxy with planets so it is full at second zero. Make patronage a two-tap flow from an anonymous session (one-tap $1 test Checkout), with the webhook-to-comet-to-gravity-shift loop fast and visible. Cut the magic-link sybil gate and any payout report, and show a live \"your $1 became $X of matching\" counter.",
+    "[room] Seed the galaxy with pre-registered planets and a simulated crowd of patrons so the first 10 seconds and the gravity rebalance are dramatic even if few people pay, and broadcast the comet optimistically on Checkout return so it doesn't wait on webhook latency. Cut OpenAI-generated textures in favor of procedural planets driven by the embedding, and keep the AI treasurer narration as the one visible OpenAI feature.",
+    "[supabase] Compute the quadratic matching in a single SQL function or view (sum of square roots of per-user contributions, squared) that re-runs on each webhook-inserted contribution row, and let the planets resize live from Realtime on that row. Cut AI-generated planet textures and the README badge, and keep a fallback of anonymous auth plus a pre-seeded round so the demo works when email or wifi stalls.",
+    "[sponsor] Every comet, planet resize and matching-pool rebalance must be driven by a verified, idempotent Stripe webhook that writes the ledger row in Postgres and is then pushed over Realtime, with the live quadratic-match formula shown on screen. Add a one-tap prefilled test-card path and a replay fallback for dropped webhooks, and cut anything that fakes a payment event client-side.",
+    "[sponsor] The planet and comet must change only from a signature-verified webhook (raw body, checkout.session.completed) written to Postgres through an idempotent insert keyed on the Stripe event id, with project id and voter id in the Checkout session metadata. Cut the AI-generated planet textures in favor of procedural shaders and pre-seed planets, so a payment lands in under 5 seconds and the demo works even if only a few people pay.",
+    "[sponsor] The Stripe webhook to comet to visible matching-pool shift must land within about 2 seconds, with a pre-warmed fallback (simulated payment button via the same Realtime path) if wifi or Checkout stalls, and the matching math must be shown on screen in one plain sentence ('your $1 moved $X of the pool'). Cut the per-planet AI textures and cross-city features before cutting that loop."
+   ],
+   "vetoReasons": []
+  },
+  {
+   "id": 17,
+   "name": "Auth Labyrinth",
+   "borda": 19,
+   "firsts": 3,
+   "roomVotes": 5,
+   "supabaseVotes": 2,
+   "sponsorVotes": 1,
+   "vetoes": 0,
+   "wow": 6.9,
+   "value": 7.9,
+   "feasible": 4.5,
+   "sponsor": 7.5,
+   "avg": 6.8,
+   "idea": {
+    "id": 17,
+    "name": "Auth Labyrinth",
+    "pitch": "Walk through your app's login and permission flows as a 3D maze and watch exactly where a user gets locked out or leaks access.",
+    "demo": "A Blender camera glides through a marble labyrinth and lands in a live maze generated from the app's auth config and RLS policies; audience members sign in via magic link, anonymous or OAuth and appear as characters moving through it. An AI red-team ghost then finds a secret passage where an anonymous user can read paid data, and the maze glows red at the leak.",
+    "features": [
+     "auth flows as maze paths",
+     "live users as walking avatars",
+     "role gates as doors",
+     "RLS policies as walls",
+     "AI red-team ghost attacker",
+     "privilege leak highlighting",
+     "JWT claim inspector",
+     "session expiry timers",
+     "paywall gate tied to Stripe",
+     "one-click policy patch",
+     "audit trail replay",
+     "security score badge",
+     "Blender labyrinth intro"
+    ],
+    "supabase": "Uses anonymous, magic link and OAuth auth, reads policies from Postgres, tracks users with Presence, and tests access by actually querying under each role.",
+    "stripe": "Paying via Checkout flips a user's role through a webhook and their avatar walks through the paywall gate live, proving entitlement wiring works.",
+    "openai": "Codex generates adversarial access attempts against the policies and writes the fixed SQL when it finds a leak.",
+    "community": "Gives every Supabase builder a visual auth and RLS security audit they can run before launch."
+   },
+   "attacks": [
+    "[room] Auth Labyrinth demos a tool that actively probes RLS policies by querying under each role, and on stage that is exactly where it breaks. Either the \"red-team ghost\" is canned and the leak is a staged fixture, which a security-minded judge will see through, or it runs live generated SQL against a real database and one bad query, a leaked service-role key or an over-privileged introspection function turns the demo into the vulnerability it claims to find. A maze of walls and doors is also harder to read from the back of the room than a galaxy or reef, so the vote may go to prettier but shallower entries.",
+    "[supabase] A maze is an abstract metaphor, so a tired room may see pretty corridors and not grasp what a leak means unless the narration is perfect. The leak the AI ghost finds will look staged because the demo database was seeded with it. If the role-impersonation queries are mocked or the live run hits conference wifi latency, the whole proof collapses into an animation with no real security finding behind it.",
+    "[sponsor] The AI red-team ghost is the whole pitch, and if it finds nothing or hallucinates a leak on stage, the maze just sits there as a pretty diagram. Generating a maze from RLS policies is easy to fake, and if the leak is a pre-planted bug the room will read it as staged. Running adversarial queries under real roles across anonymous, magic link and OAuth on conference wifi is also a lot of moving parts to keep alive in 90 minutes."
+   ],
+   "mustHaves": [
+    "[room] The audit must run real impersonated-role queries (anon, authenticated, and a paid role flipped by the Stripe webhook) through a locked-down SECURITY INVOKER path with read-only, allowlisted probes. The service-role key and the Stripe webhook secret must never reach the browser, and the webhook must verify Stripe signatures. The demo schema must also contain a deliberately leaky table that the tool finds and the generated policy fix then closes, shown with before and after queries.",
+    "[supabase] Every wall, door and leak must come from a real query run under real anon, authenticated and paid-role JWTs against a sandbox project's actual policies. Show the failing query, the AI-written policy patch, and the same query being denied after the patch, with Stripe flipping the role through a real webhook. Cut the JWT inspector and audit replay before cutting any of that.",
+    "[sponsor] The model must actually execute its generated attack queries against the live database under each role, and a separate check must confirm the fix. The audience has to see the leak found and then closed by a real re-run, not a scripted animation. Cut the JWT inspector, security badge and extra polish before cutting that loop."
+   ],
+   "vetoReasons": []
+  }
+ ]
+}

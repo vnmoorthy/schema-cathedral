@@ -1,0 +1,19 @@
+project_id = "schema-cathedral"
+
+[api]
+enabled = true
+schemas = ["public"]
+max_rows = 1000
+
+[auth]
+enabled = true
+site_url = "https://vnmoorthy.github.io/schema-cathedral/"
+additional_redirect_urls = ["http://localhost:5173"]
+enable_signup = true
+enable_anonymous_sign_ins = true
+
+[functions.ai-explain]
+verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false
