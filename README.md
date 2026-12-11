@@ -6,7 +6,7 @@
 
 **Tables are towers. Foreign keys are bridges. RLS policies are force fields. Leaks glow red.**
 
-[**▶ Live demo**](https://vnmoorthy.github.io/schema-cathedral/) · [Architecture](#architecture) · [Run it on your own project](#run-it-on-your-own-supabase-project) · [3-minute demo script](docs/STORYBOARD.md)
+[**▶ Live demo**](https://vnmoorthy.github.io/schema-cathedral/) · [Architecture](#architecture) · [Run it on your own project](#run-it-on-your-own-supabase-project) · [3-minute demo script](docs/STORYBOARD.md) · [Slides](https://vnmoorthy.github.io/schema-cathedral/deck.html)
 
 ![Schema Cathedral](media/hero.gif)
 
@@ -115,7 +115,7 @@ flowchart LR
 | **Supabase Edge Functions** | `ai-explain` (OpenAI call with fallback) and `stripe-webhook` (signature verification, idempotent upsert). Written, not yet deployed to the hosted demo |
 | **Supabase Storage** | Public `snapshots` bucket for shareable city images (bucket and policies only so far) |
 | **Stripe** | Payment Link / Checkout in test mode; the webhook is what changes the shared scene. Code only, not yet wired in the hosted demo |
-| **OpenAI + Codex** | Codex CLI reviewed the SQL and functions ([`docs/CODEX_REVIEW.md`](docs/CODEX_REVIEW.md)); an OpenAI model powers the auditor once a key is set |
+| **OpenAI** | An OpenAI model powers the auditor once an `OPENAI_API_KEY` secret is set (`supabase/functions/ai-explain`). Not yet switched on in the hosted demo |
 | **Blender** | `media/render_intro.py` procedurally builds and renders the intro fly-through |
 
 ## Run it on your own Supabase project

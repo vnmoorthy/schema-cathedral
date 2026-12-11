@@ -14,7 +14,7 @@ Before you walk up: open the presenter link, let the intro finish, click the red
 | 1:40 – 2:05 | Click **Explain why**. Read the first sentence of the explanation, point at the SQL. | "The auditor reads the table's columns and policies and writes the fix: enable RLS, one policy, owners see their own rows." |
 | 2:05 – 2:30 | Click **Apply fix**. Flash, shockwave, the shield closes. Pause for it. | "That just ran real DDL on the database, and every screen in this room saw the shield close at the same moment. Now tap the button again." |
 | 2:30 – 2:45 | Click **Probe as anonymous** again: green "0 rows, blocked by RLS". | "Zero rows. Same phone, same query, same key. That's what a policy does, and now you've seen one." |
-| 2:45 – 3:00 | Let the city rotate. | "Schema Cathedral. It's open source, it runs on any Supabase project with one SQL function, and it was built tonight with Supabase Auth, Postgres, Realtime and Storage. Point it at your own database before someone else does." |
+| 2:45 – 3:00 | Let the city rotate. | "Schema Cathedral. It's open source, it runs on any Supabase project with one SQL function, and it was built tonight on Supabase Auth, Postgres and Realtime. Point it at your own database before someone else does." |
 
 ## If something goes wrong
 
