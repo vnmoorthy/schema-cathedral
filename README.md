@@ -41,7 +41,7 @@ Schema Cathedral makes that visible to a whole room at once:
 
 ## Features
 
-- **Schema → city generator**: towers sized by row count, labelled, clickable, with a camera fly-to.
+- **Schema → city generator**: towers sized by row count, labelled, clickable, with a camera fly-to. The hosted demo has 25 real tables. The dim, unlabeled skyline in the distance is scenery; every labelled tower is a real table.
 - **Foreign-key bridges** with light pulses travelling along them.
 - **RLS force fields** and red "RLS OFF" warning rings, driven by `pg_class.relrowsecurity` and `pg_policy`.
 - **Real leak probe**: runs the query from your own browser session and shows you the rows you should not be able to see.

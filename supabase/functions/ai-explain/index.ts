@@ -53,32 +53,41 @@ Deno.serve(async (req) => {
   const key = Deno.env.get("OPENAI_API_KEY");
   if (!key) return Response.json(fb, { headers: cors });
 
+  // Try GPT-6 Astra first (or OPENAI_MODEL), then a smaller model, then the built-in auditor.
+  const models = [...new Set([Deno.env.get("OPENAI_MODEL") ?? "gpt-6-astra", "gpt-5-mini"])];
   try {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 9000);
-    const r = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      signal: ctrl.signal,
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: Deno.env.get("OPENAI_MODEL") ?? "gpt-5-mini",
-        response_format: { type: "json_object" },
-        messages: [
-          {
-            role: "system",
-            content:
-              "You are a Postgres Row Level Security auditor for a Supabase project. Given one table's columns, row count, RLS flag and policies, explain in at most 3 plain-English sentences who can read it through the public Data API and why. Then give the minimal SQL fix (or a SQL comment saying no change is needed). Reply as JSON: {\"explanation\": string, \"sql\": string}. Use (select auth.uid()) in policies.",
-          },
-          { role: "user", content: JSON.stringify({ table, details: t ?? null }) },
-        ],
-      }),
-    });
-    clearTimeout(timer);
-    if (!r.ok) throw new Error(`openai ${r.status}`);
-    const j = await r.json();
-    const out = JSON.parse(j.choices[0].message.content);
-    if (!out.explanation || !out.sql) throw new Error("bad shape");
-    return Response.json({ explanation: String(out.explanation), sql: String(out.sql), source: "openai" }, { headers: cors });
+    for (const model of models) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 12000);
+      try {
+        const r = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          signal: ctrl.signal,
+          headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model,
+            response_format: { type: "json_object" },
+            messages: [
+              {
+                role: "system",
+                content:
+                  "You are a Postgres Row Level Security auditor for a Supabase project. Given one table's columns, row count, RLS flag and policies, explain in at most 3 plain-English sentences who can read it through the public Data API and why. Then give the minimal SQL fix (or a SQL comment saying no change is needed). Reply as JSON: {\"explanation\": string, \"sql\": string}. Use (select auth.uid()) in policies.",
+              },
+              { role: "user", content: JSON.stringify({ table, details: t ?? null }) },
+            ],
+          }),
+        });
+        clearTimeout(timer);
+        if (!r.ok) continue;
+        const j = await r.json();
+        const out = JSON.parse(j.choices[0].message.content);
+        if (!out.explanation || !out.sql) continue;
+        return Response.json({ explanation: String(out.explanation), sql: String(out.sql), source: "openai", model }, { headers: cors });
+      } catch (_) {
+        clearTimeout(timer);
+      }
+    }
+    return Response.json(fb, { headers: cors });
   } catch (_) {
     return Response.json(fb, { headers: cors });
   }

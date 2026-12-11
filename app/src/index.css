@@ -89,3 +89,40 @@ button.ghost { background: transparent; }
 
 /* overlay UI sits above 3D labels */
 .brand, .qr, .panel, .ticker, .sheet, .sheet-tab { z-index: 50; }
+
+/* ===== Ember theme: warm charcoal, amber horizon, white wide-tracked caps, Work Sans ===== */
+html, body, #root { background: #140d0a; color: #fff; font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; letter-spacing: 0.02em; }
+.glass { background: rgba(26, 17, 12, 0.58); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 4px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45); backdrop-filter: blur(18px) saturate(120%); -webkit-backdrop-filter: blur(18px) saturate(120%); }
+.brand h1 { background: none; color: #fff; -webkit-text-fill-color: #fff; text-transform: uppercase; letter-spacing: 0.24em; font-weight: 600; font-size: 21px; }
+.brand p { letter-spacing: 0.06em; }
+.dot { background: #ffb35c; box-shadow: 0 0 10px #ff8a3d; }
+.panel h2 { color: #fff; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 600; font-size: 20px; }
+.panel h3 { letter-spacing: 0.22em; }
+.x { color: #fff; }
+.ok { color: #a8e6b0; }
+.bad { color: #ff5a5a; }
+.cols span { background: rgba(255, 255, 255, 0.07); border-radius: 2px; }
+.pols li { border-radius: 2px; }
+.pols code { color: #ffcf9e; }
+.btns button, .big { border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.06); color: #fff; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.13em; font-size: 12px; font-weight: 600; padding: 12px 10px; }
+.btns button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); }
+button.primary { background: linear-gradient(90deg, #ff7a2f, #ffb35c); color: #1a0e08; border-color: transparent; }
+button.ghost { background: transparent; }
+.probe { border-radius: 2px; }
+.probe.ok { background: rgba(168, 230, 176, 0.1); border-color: rgba(168, 230, 176, 0.45); }
+.explain .src { background: rgba(255, 179, 92, 0.16); color: #ffcf9e; border-radius: 2px; letter-spacing: 0.12em; text-transform: uppercase; }
+.explain pre { background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.16); color: #ffcf9e; border-radius: 2px; }
+.ticker { background: linear-gradient(transparent, rgba(20, 13, 10, 0.92)); }
+.ev { border-radius: 2px; background: rgba(255, 255, 255, 0.07); }
+.ev.join { color: #ffcf9e; } .ev.fix { color: #a8e6b0; }
+.tlabel { background: rgba(20, 13, 10, 0.72); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 2px; text-transform: uppercase; letter-spacing: 0.14em; font-size: 11px; font-weight: 600; }
+.tlabel.sel { border-color: #ffb35c; }
+.vlabel { color: #ffe9d0; }
+.qr { border-radius: 4px; } .qr div { text-transform: uppercase; letter-spacing: 0.14em; font-size: 11px; }
+.sheet { border-radius: 6px; }
+.sheet h2 { text-transform: uppercase; letter-spacing: 0.14em; font-size: 16px; }
+.sheet input { border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 2px; }
+.emojis button { border-radius: 2px; } .emojis button.on { border-color: #ffb35c; }
+.big { font-size: 14px; padding: 15px; }
+.big.danger { border-color: #ff3b3b; background: rgba(255, 59, 59, 0.14); }
+.skip { border-radius: 2px; text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; }

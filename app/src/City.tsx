@@ -16,22 +16,31 @@ type Props = {
   beams: Beam[]
 }
 
-const CYAN = new THREE.Color('#22e6ff')
-const RED = new THREE.Color('#ff2a4a')
+const CYAN = new THREE.Color('#ffb35c')
+const RED = new THREE.Color('#ff2222')
 
 export function towerHeight(t: Table, visitorCount: number) {
   const rows = t.name === 'visitors' ? Math.max(t.rows, visitorCount) : t.rows
   return 2 + Math.log2(rows + 1) * 1.2
 }
 
+const CORE = ['invoices', 'visitors', 'payments', 'projects', 'profiles', 'teams', 'team_members', 'comments', 'districts']
 function layout(tables: Table[]) {
   const m = new Map<string, THREE.Vector3>()
-  const n = tables.length
-  tables.forEach((t, i) => {
-    const a = (i / n) * Math.PI * 2
-    const r = 9 + (i % 2) * 2.5
-    m.set(t.name, new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r))
-  })
+  const rank = (n: string) => (CORE.indexOf(n) < 0 ? 99 : CORE.indexOf(n))
+  const ordered = [...tables].sort((x, y) => rank(x.name) - rank(y.name) || x.name.localeCompare(y.name))
+  let i = 0
+  let ring = 0
+  while (i < ordered.length) {
+    const r = 9 + ring * 7
+    const cap = Math.max(6, Math.floor((2 * Math.PI * r) / 6.2))
+    const n = Math.min(cap, ordered.length - i)
+    for (let k = 0; k < n; k++, i++) {
+      const ang = (k / n) * Math.PI * 2 + ring * 0.4
+      m.set(ordered[i].name, new THREE.Vector3(Math.cos(ang) * r, 0, Math.sin(ang) * r))
+    }
+    ring++
+  }
   return m
 }
 
@@ -96,7 +105,7 @@ function Tower({ t, pos, h, selected, onSelect }: { t: Table; pos: THREE.Vector3
       } else {
         mat.current.emissive.lerp(CYAN, 0.1)
         mat.current.emissiveIntensity = selected ? 1.6 : 1.0
-        mat.current.color.set('#061a2a')
+        mat.current.color.set('#1a110c')
       }
     }
     if (ring.current) {
@@ -135,37 +144,37 @@ function Tower({ t, pos, h, selected, onSelect }: { t: Table; pos: THREE.Vector3
         onPointerOut={() => (document.body.style.cursor = '')}
       >
         <boxGeometry args={[r * 1.4, 1, r * 1.4]} />
-        <meshStandardMaterial ref={mat} color="#061a2a" emissive={t.rls ? CYAN : RED} emissiveMap={tex} metalness={0.4} roughness={0.5} />
+        <meshStandardMaterial ref={mat} color="#1a110c" emissive={t.rls ? CYAN : RED} emissiveMap={tex} metalness={0.4} roughness={0.5} />
       </mesh>
       {selected && (
         <mesh rotation-x={-Math.PI / 2} position-y={0.05}>
           <ringGeometry args={[1.5, 1.8, 48]} />
-          <meshBasicMaterial color="#ffd166" transparent opacity={0.9} />
+          <meshBasicMaterial color="#ffffff" transparent opacity={0.9} />
         </mesh>
       )}
       {!t.rls && (
         <mesh ref={ring} rotation-x={-Math.PI / 2}>
           <torusGeometry args={[1.6, 0.06, 8, 48]} />
-          <meshBasicMaterial color="#ff2a4a" toneMapped={false} />
+          <meshBasicMaterial color="#ff2222" toneMapped={false} />
         </mesh>
       )}
       {t.rls && (
         <group ref={shield}>
           <mesh scale={shieldScale}>
             <sphereGeometry args={[shieldR, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
-            <meshBasicMaterial color="#22e6ff" transparent opacity={0.07} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} />
+            <meshBasicMaterial color="#ffe2bd" transparent opacity={0.07} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} />
           </mesh>
           <mesh ref={wire} scale={shieldScale}>
             <sphereGeometry args={[shieldR * 1.01, 14, 7, 0, Math.PI * 2, 0, Math.PI / 2]} />
-            <meshBasicMaterial color="#22e6ff" wireframe transparent opacity={0.18} blending={THREE.AdditiveBlending} depthWrite={false} />
+            <meshBasicMaterial color="#ffe2bd" wireframe transparent opacity={0.18} blending={THREE.AdditiveBlending} depthWrite={false} />
           </mesh>
         </group>
       )}
       <mesh ref={shock} rotation-x={-Math.PI / 2} position-y={0.2} visible={false}>
         <ringGeometry args={[0.9, 1, 64]} />
-        <meshBasicMaterial color="#aef6ff" transparent opacity={0} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+        <meshBasicMaterial color="#ffe2bd" transparent opacity={0} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
       </mesh>
-      <pointLight ref={flash} position-y={h / 2} color="#aef6ff" intensity={0} distance={20} />
+      <pointLight ref={flash} position-y={h / 2} color="#ffe2bd" intensity={0} distance={20} />
       <Html position={[0, h + 0.9, 0]} center zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
         <div className={'tlabel' + (t.rls ? '' : ' off') + (selected ? ' sel' : '')}>
           {t.name}
@@ -191,7 +200,7 @@ function Bridge({ a, b, ha, hb }: { a: THREE.Vector3; b: THREE.Vector3; ha: numb
   })
   return (
     <group>
-      <Line points={pts} color="#ff3cf0" lineWidth={2} transparent opacity={0.7} toneMapped={false} />
+      <Line points={pts} color="#ff7a2f" lineWidth={2} transparent opacity={0.7} toneMapped={false} />
       <mesh ref={dot}>
         <sphereGeometry args={[0.14, 8, 8]} />
         <meshBasicMaterial color="#ffffff" toneMapped={false} />
@@ -215,7 +224,7 @@ function Visitors({ visitors, pos, h }: { visitors: Visitor[]; pos: THREE.Vector
           <group key={v.id} position={[Math.cos(a) * r, y, Math.sin(a) * r]}>
             <mesh>
               <sphereGeometry args={[0.18, 10, 10]} />
-              <meshBasicMaterial color="#ffd166" toneMapped={false} />
+              <meshBasicMaterial color="#ffffff" toneMapped={false} />
             </mesh>
             <Html center position={[0, 0.45, 0]} zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
               <div className="vlabel">
@@ -251,7 +260,7 @@ function DistrictTower({ d, i }: { d: District; i: number }) {
   const ref = useRef<THREE.Group>(null)
   const h = 4 + Math.min(10, d.amount_cents / 200)
   const a = i * 0.7 + 0.3
-  const r = 20 + (i % 3) * 2
+  const r = 24 + (i % 3) * 2
   useFrame((_, dt) => {
     if (ref.current) ref.current.scale.y = Math.min(1, ref.current.scale.y + dt * 0.6)
   })
@@ -283,11 +292,59 @@ function CameraRig({ target }: { target: THREE.Vector3 | null }) {
     const k = Math.min(1, dt * 3)
     controls.target.lerp(target.clone().multiplyScalar(0.45).setY(4), k)
     const dir = camera.position.clone().sub(controls.target).setY(0).normalize()
-    const goal = target.clone().add(dir.multiplyScalar(26)).setY(15)
+    const goal = target.clone().add(dir.multiplyScalar(30)).setY(17)
     camera.position.lerp(goal, k * 0.7)
     controls.update()
   })
   return null
+}
+
+// Scenery only: a dim, unlabeled skyline in the distance. Every labeled tower is a real table.
+function Skyline() {
+  const ref = useRef<THREE.InstancedMesh>(null)
+  const N = 170
+  useEffect(() => {
+    if (!ref.current) return
+    const d = new THREE.Object3D()
+    for (let i = 0; i < N; i++) {
+      const ang = i * 2.39996
+      const r = 34 + ((i * 37) % 40)
+      const h = 1.5 + ((i * 53) % 95) / 10
+      const w = 1.2 + ((i * 17) % 20) / 10
+      d.position.set(Math.cos(ang) * r, h / 2, Math.sin(ang) * r)
+      d.scale.set(w, h, w)
+      d.updateMatrix()
+      ref.current.setMatrixAt(i, d.matrix)
+    }
+    ref.current.instanceMatrix.needsUpdate = true
+  }, [])
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, N]} raycast={() => null}>
+      <boxGeometry args={[1, 1, 1]} />
+      <meshStandardMaterial color="#1a110c" emissive="#ff9a4a" emissiveIntensity={0.4} emissiveMap={getWindowTex()} roughness={0.6} metalness={0.3} />
+    </instancedMesh>
+  )
+}
+
+function HorizonGlow() {
+  const tex = useMemo(() => {
+    const c = document.createElement('canvas')
+    c.width = c.height = 256
+    const g = c.getContext('2d')!
+    const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128)
+    gr.addColorStop(0, 'rgba(255,205,150,1)')
+    gr.addColorStop(0.22, 'rgba(255,140,70,0.6)')
+    gr.addColorStop(0.6, 'rgba(150,65,28,0.2)')
+    gr.addColorStop(1, 'rgba(0,0,0,0)')
+    g.fillStyle = gr
+    g.fillRect(0, 0, 256, 256)
+    return new THREE.CanvasTexture(c)
+  }, [])
+  return (
+    <sprite position={[75, 5, -35]} scale={[170, 70, 1]}>
+      <spriteMaterial map={tex} transparent depthWrite={false} blending={THREE.AdditiveBlending} fog={false} toneMapped={false} />
+    </sprite>
+  )
 }
 
 export default function CityScene({ city, visitors, districts, selected, onSelect, beams }: Props) {
@@ -297,13 +354,15 @@ export default function CityScene({ city, visitors, districts, selected, onSelec
   const selPos = selected ? pos.get(selected) ?? null : null
   const vPos = pos.get('visitors') ?? new THREE.Vector3()
   return (
-    <Canvas camera={{ position: [0, 16, 30], fov: 50 }} dpr={[1, bloom ? 2 : 1.5]} onPointerMissed={() => {}}>
-      <color attach="background" args={['#03040c']} />
-      <fog attach="fog" args={['#05081a', 25, 75]} />
+    <Canvas camera={{ position: [0, 22, 46], fov: 50 }} dpr={[1, bloom ? 2 : 1.5]} onPointerMissed={() => {}}>
+      <color attach="background" args={['#140d0a']} />
+      <fog attach="fog" args={['#1c110b', 40, 125]} />
       <ambientLight intensity={0.25} />
-      <directionalLight position={[10, 20, 5]} intensity={0.4} color="#88aaff" />
+      <directionalLight position={[10, 20, 5]} intensity={0.4} color="#ffc9a0" />
       <Stars radius={90} depth={40} count={bloom ? 4000 : 1500} factor={4} fade speed={0.5} />
-      <Grid args={[120, 120]} cellSize={1} cellColor="#0b2a44" sectionSize={6} sectionColor="#1166aa" fadeDistance={70} infiniteGrid position-y={0} />
+      <HorizonGlow />
+      <Skyline />
+      <Grid args={[120, 120]} cellSize={1} cellColor="#2b1b13" sectionSize={6} sectionColor="#8a5230" fadeDistance={70} infiniteGrid position-y={0} />
       {city.fks.map((f, i) => {
         const a = pos.get(f.from)
         const b = pos.get(f.to)
@@ -320,7 +379,7 @@ export default function CityScene({ city, visitors, districts, selected, onSelec
       {districts.map((d, i) => (
         <DistrictTower key={d.id} d={d} i={i} />
       ))}
-      <OrbitControls makeDefault autoRotate autoRotateSpeed={0.4} enableDamping maxPolarAngle={Math.PI / 2.1} minDistance={6} maxDistance={70} />
+      <OrbitControls makeDefault autoRotate autoRotateSpeed={0.4} enableDamping maxPolarAngle={Math.PI / 2.1} minDistance={6} maxDistance={95} />
       <CameraRig target={selPos} />
       {bloom && (
         <EffectComposer>
