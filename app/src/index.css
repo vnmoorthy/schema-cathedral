@@ -140,3 +140,6 @@ button.ghost { background: transparent; }
 .scanres { margin-top: 10px; font-size: 12px; display: grid; gap: 4px; }
 .scanres b { font-size: 14px; margin-right: 4px; }
 @media (max-width: 700px) { .scan, .scanres, .scoretxt span { display: none; } .score { margin-top: 8px; padding-top: 8px; } .ring { width: 44px; height: 44px; } .ring b { font-size: 15px; } }
+
+/* panels opaque enough that 3D labels behind them do not show through */
+.glass { background: rgba(22, 14, 10, 0.9); }
