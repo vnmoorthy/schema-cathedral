@@ -191,6 +191,36 @@ export default function App() {
 
   const onProbe = () => selected && run('probe', async () => setProbe(await doProbe(selected)))
 
+  // ---- Whole-database audit: score + outside-in scan of every table ----
+  const exposedTables = city.tables.filter((t) => !t.rls)
+  const totalTables = city.tables.length
+  const score = totalTables ? Math.round(((totalTables - exposedTables.length) / totalTables) * 100) : 100
+  const rowsAtRisk = exposedTables.reduce((n, t) => n + t.rows, 0)
+  const policyCount = city.tables.reduce((n, t) => n + t.policies.length, 0)
+  const [scan, setScan] = useState<{ exposed: string[]; open: string[]; blocked: number; total: number; sig: number } | null>(null)
+  const [scanning, setScanning] = useState(false)
+  const onScan = async () => {
+    if (scanning) return
+    setScanning(true)
+    try {
+      const results = await Promise.all(
+        city.tables.map(async (t) => {
+          if (mockRef.current || !supabase) return { t, rows: t.rls ? 0 : 1 }
+          const { data } = await supabase.from(t.name).select('*').limit(1)
+          return { t, rows: (data || []).length }
+        }),
+      )
+      const readable = results.filter((r) => r.rows > 0)
+      // Readable on purpose = RLS is on and a policy explicitly allows everyone (using true).
+      const byPolicy = readable.filter((r) => r.t.rls && r.t.policies.some((pl) => (pl.using || '').trim() === 'true')).map((r) => r.t.name)
+      const exposed = readable.map((r) => r.t.name).filter((n) => !byPolicy.includes(n))
+      setScan({ exposed, open: byPolicy, blocked: results.length - readable.length, total: results.length, sig: exposedTables.length })
+      push(exposed.length ? `⚠ scan: ${exposed.length} of ${results.length} tables readable by anyone (${exposed.join(', ')})` : `✓ scan: ${results.length} tables probed, none exposed`, exposed.length ? 'leak' : 'fix')
+    } finally {
+      setScanning(false)
+    }
+  }
+
   const onExplain = () =>
     selected &&
     run('ai', async () => {
@@ -254,6 +284,21 @@ export default function App() {
           {mock && <span className="badge">demo data</span>}
           {!ready && <span className="badge">connecting…</span>}
         </div>
+        <div className="score">
+          <div className={'ring ' + (exposedTables.length ? 'warn' : 'good')}><div><b>{score}</b><small>/100</small></div></div>
+          <div className="scoretxt">
+            <strong>{exposedTables.length ? `${exposedTables.length} table${exposedTables.length > 1 ? 's' : ''} exposed` : 'Every table shielded'}</strong>
+            <span>{totalTables} tables · {city.fks.length} foreign keys · {policyCount} policies{rowsAtRisk ? ` · ${rowsAtRisk.toLocaleString()} rows at risk` : ''}</span>
+          </div>
+        </div>
+        <button className="scan" onClick={onScan} disabled={scanning}>{scanning ? 'Scanning every table…' : 'Scan all tables as anonymous'}</button>
+        {scan && scan.sig === exposedTables.length && (
+          <div className="scanres">
+            <div><b className="bad">{scan.exposed.length}</b> exposed{scan.exposed.length ? `: ${scan.exposed.join(', ')}` : ''}</div>
+            <div><b className="ok">{scan.blocked}</b> blocked by RLS</div>
+            {scan.open.length > 0 && <div><b>{scan.open.length}</b> public by policy: {scan.open.join(', ')}</div>}
+          </div>
+        )}
       </header>
 
       {!phone && (

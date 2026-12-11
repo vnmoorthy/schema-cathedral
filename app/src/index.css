@@ -126,3 +126,17 @@ button.ghost { background: transparent; }
 .big { font-size: 14px; padding: 15px; }
 .big.danger { border-color: #ff3b3b; background: rgba(255, 59, 59, 0.14); }
 .skip { border-radius: 2px; text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; }
+
+/* ===== Audit score + scan ===== */
+.score { display: flex; gap: 12px; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.ring { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; flex: none; border: 2px solid #a8e6b0; text-align: center; line-height: 1; }
+.ring b { font-size: 20px; display: block; } .ring small { font-size: 9px; opacity: 0.6; letter-spacing: 0.1em; }
+.ring.warn { border-color: #ff3b3b; box-shadow: 0 0 18px rgba(255, 59, 59, 0.5); }
+.ring.good { box-shadow: 0 0 18px rgba(168, 230, 176, 0.4); }
+.scoretxt strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.13em; }
+.scoretxt span { font-size: 12px; opacity: 0.7; line-height: 1.4; display: block; margin-top: 3px; }
+.scan { margin-top: 12px; width: 100%; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.06); color: #fff; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.13em; font-size: 11px; font-weight: 600; padding: 10px; }
+.scan:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); }
+.scanres { margin-top: 10px; font-size: 12px; display: grid; gap: 4px; }
+.scanres b { font-size: 14px; margin-right: 4px; }
+@media (max-width: 700px) { .scan, .scanres, .scoretxt span { display: none; } .score { margin-top: 8px; padding-top: 8px; } .ring { width: 44px; height: 44px; } .ring b { font-size: 15px; } }

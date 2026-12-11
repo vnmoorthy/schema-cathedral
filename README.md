@@ -4,6 +4,12 @@
 
 ### Your Supabase database as a living 3D city.
 
+[![Live demo](https://img.shields.io/badge/live-demo-ff7a2f?style=for-the-badge)](https://vnmoorthy.github.io/schema-cathedral/)
+![Supabase](https://img.shields.io/badge/Supabase-Auth_·_Postgres_·_Realtime-3ecf8e?style=for-the-badge&logo=supabase&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-React_Three_Fiber-111111?style=for-the-badge&logo=threedotjs&logoColor=white)
+![Blender](https://img.shields.io/badge/Blender-rendered_intro-e87d0d?style=for-the-badge&logo=blender&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-ffffff?style=for-the-badge)
+
 **Tables are towers. Foreign keys are bridges. RLS policies are force fields. Leaks glow red.**
 
 [**▶ Live demo**](https://vnmoorthy.github.io/schema-cathedral/) · [Architecture](#architecture) · [Run it on your own project](#run-it-on-your-own-supabase-project) · [3-minute demo script](docs/STORYBOARD.md) · [Slides](https://vnmoorthy.github.io/schema-cathedral/deck.html)
@@ -15,6 +21,20 @@
 </div>
 
 ---
+
+## What it does at a glance
+
+Schema Cathedral is an outside-in Row Level Security audit you can watch.
+
+| | What you get | How it is real |
+| --- | --- | --- |
+| **See** | Every table as a tower, every foreign key as a bridge, every RLS policy as a force field | One SQL function reads `pg_class`, `pg_policy`, `pg_constraint`. The hosted demo has 25 tables |
+| **Score** | A security score for the whole database: shielded tables out of total, and how many rows are at risk | Computed live from the catalog; it moves when you fix a table |
+| **Scan** | "Scan all tables as anonymous": one click probes every table from the outside with the public key | Real `select` per table. Results are split into exposed, blocked by RLS, and public by an explicit policy |
+| **Prove** | Probe one table and read the rows you should not be able to read | Runs in your own browser session |
+| **Explain** | The auditor says who can read the table and writes the policy | Rule-based out of the box, OpenAI-backed when a key is set |
+| **Fix** | Apply the policy; the shield closes on every screen in the room | Real DDL through a whitelisted `security definer` function + Realtime Broadcast |
+| **Join** | The room scans a QR code and becomes lights on the `visitors` tower | Anonymous Auth, Postgres Changes, Presence |
 
 ## Why
 
@@ -44,6 +64,8 @@ Schema Cathedral makes that visible to a whole room at once:
 - **Schema → city generator**: towers sized by row count, labelled, clickable, with a camera fly-to. The hosted demo has 25 real tables. The dim, unlabeled skyline in the distance is scenery; every labelled tower is a real table.
 - **Foreign-key bridges** with light pulses travelling along them.
 - **RLS force fields** and red "RLS OFF" warning rings, driven by `pg_class.relrowsecurity` and `pg_policy`.
+- **Security score**: shielded tables out of total, policies, foreign keys and rows at risk, live in the header.
+- **Scan all tables**: probes every table as an anonymous client and sorts them into exposed, blocked by RLS, and public by policy.
 - **Real leak probe**: runs the query from your own browser session and shows you the rows you should not be able to see.
 - **Policy auditor**: plain-English explanation plus the SQL fix for the selected tower. Rule-based out of the box; OpenAI-backed when a key is set.
 - **Live fix, live reset**: apply the policy and watch every connected screen update; reset to run the demo again. These presenter controls only appear when the site is opened with `?host`.
@@ -58,7 +80,8 @@ This was built in one 90-minute sitting. What is live in the hosted demo and wha
 
 | Piece | Hosted demo | Notes |
 | --- | --- | --- |
-| 3D city from the real Postgres catalog (`get_city`) | ✅ live | |
+| 3D city from the real Postgres catalog (`get_city`) | ✅ live | 25 tables, 23 foreign keys |
+| Security score and whole-database anonymous scan | ✅ live | |
 | Anonymous Auth, room join, Realtime (Postgres Changes, Broadcast, Presence) | ✅ live | |
 | Real leak probe, live fix (`apply_fix`), reset | ✅ live | verified end to end |
 | Blender intro | ✅ live | `media/render_intro.py` |

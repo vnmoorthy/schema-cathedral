@@ -1,6 +1,7 @@
 // ai-explain: an OpenAI model reads the live schema + policies and explains
-// why a table is exposed, then writes the RLS fix. Falls back to a
-// deterministic explanation if no key is set or the API is slow.
+// why a table is exposed, then writes the RLS fix. Tries GPT-6 Astra first
+// (or OPENAI_MODEL), then a smaller model, then a deterministic built-in
+// auditor, so the demo never hangs on a slow or failed API call.
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -27,7 +28,7 @@ function fallback(t: Table | undefined, table: string) {
   }
   return {
     explanation:
-      `"${table}" has Row Level Security turned OFF, so the Data API hands every one of its ${t?.rows ?? "N"} rows to anyone holding the public anon key` +
+      `"${table}" has Row Level Security turned OFF, so the Data API hands every one of its ${t?.rows ?? "N"} rows to anyone holding the public key` +
       (sensitive.length ? `, including ${sensitive.join(", ")}` : "") +
       `. Every phone in this room can read it right now. The fix is to enable RLS and add a policy so a signed-in user only sees rows where ${owner} matches their own id.`,
     sql:
@@ -37,6 +38,43 @@ function fallback(t: Table | undefined, table: string) {
       `  using (${owner} = (select auth.uid()));`,
     source: "fallback",
   };
+}
+
+const SYSTEM =
+  "You are a Postgres Row Level Security auditor for a Supabase project. Given one table's columns, row count, RLS flag and policies, " +
+  "explain in at most 3 plain-English sentences who can read it through the public Data API and why. Then give the minimal SQL fix " +
+  "(or a SQL comment saying no change is needed). Reply with ONLY a JSON object: {\"explanation\": string, \"sql\": string}. " +
+  "Use (select auth.uid()) in policies. If the table has an owner_id column, scope the policy to owner_id.";
+
+async function ask(key: string, model: string, user: string, ms: number): Promise<{ ok: true; explanation: string; sql: string } | { ok: false; why: string }> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const r = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      signal: ctrl.signal,
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model,
+        response_format: { type: "json_object" },
+        messages: [{ role: "system", content: SYSTEM }, { role: "user", content: user }],
+      }),
+    });
+    if (!r.ok) {
+      // Report only the status and OpenAI's error code/type: never the message, which can echo key fragments.
+      let code = "";
+      try { const e = await r.json(); code = String(e?.error?.code ?? e?.error?.type ?? ""); } catch (_) { /* ignore */ }
+      return { ok: false, why: `${model}: http ${r.status}${code ? ` ${code}` : ""}` };
+    }
+    const j = await r.json();
+    const out = JSON.parse(j.choices?.[0]?.message?.content ?? "{}");
+    if (!out.explanation || !out.sql) return { ok: false, why: `${model}: unexpected response shape` };
+    return { ok: true, explanation: String(out.explanation), sql: String(out.sql) };
+  } catch (e) {
+    return { ok: false, why: `${model}: ${(e as Error).name === "AbortError" ? `timed out after ${ms}ms` : "request failed"}` };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 Deno.serve(async (req) => {
@@ -50,45 +88,18 @@ Deno.serve(async (req) => {
   } catch (_) { /* use defaults */ }
 
   const fb = fallback(t, table);
-  const key = Deno.env.get("OPENAI_API_KEY");
-  if (!key) return Response.json(fb, { headers: cors });
+  const key = (Deno.env.get("OPENAI_API_KEY") ?? "").trim();
+  if (!key) return Response.json({ ...fb, tried: ["no OPENAI_API_KEY secret set"] }, { headers: cors });
 
-  // Try GPT-6 Astra first (or OPENAI_MODEL), then a smaller model, then the built-in auditor.
+  const user = JSON.stringify({ table, details: t ?? null });
   const models = [...new Set([Deno.env.get("OPENAI_MODEL") ?? "gpt-6-astra", "gpt-5-mini"])];
-  try {
-    for (const model of models) {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 12000);
-      try {
-        const r = await fetch("https://api.openai.com/v1/chat/completions", {
-          method: "POST",
-          signal: ctrl.signal,
-          headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-          body: JSON.stringify({
-            model,
-            response_format: { type: "json_object" },
-            messages: [
-              {
-                role: "system",
-                content:
-                  "You are a Postgres Row Level Security auditor for a Supabase project. Given one table's columns, row count, RLS flag and policies, explain in at most 3 plain-English sentences who can read it through the public Data API and why. Then give the minimal SQL fix (or a SQL comment saying no change is needed). Reply as JSON: {\"explanation\": string, \"sql\": string}. Use (select auth.uid()) in policies.",
-              },
-              { role: "user", content: JSON.stringify({ table, details: t ?? null }) },
-            ],
-          }),
-        });
-        clearTimeout(timer);
-        if (!r.ok) continue;
-        const j = await r.json();
-        const out = JSON.parse(j.choices[0].message.content);
-        if (!out.explanation || !out.sql) continue;
-        return Response.json({ explanation: String(out.explanation), sql: String(out.sql), source: "openai", model }, { headers: cors });
-      } catch (_) {
-        clearTimeout(timer);
-      }
+  const tried: string[] = [];
+  for (let i = 0; i < models.length; i++) {
+    const res = await ask(key, models[i], user, i === 0 ? 14000 : 9000);
+    if (res.ok) {
+      return Response.json({ explanation: res.explanation, sql: res.sql, source: "openai", model: models[i], tried }, { headers: cors });
     }
-    return Response.json(fb, { headers: cors });
-  } catch (_) {
-    return Response.json(fb, { headers: cors });
+    tried.push(res.why);
   }
+  return Response.json({ ...fb, tried }, { headers: cors });
 });
