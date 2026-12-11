@@ -61,11 +61,20 @@ export const MOCK_VISITORS: Visitor[] = [
 ]
 export const MOCK_DISTRICTS: District[] = [{ id: 'd1', sponsor_name: 'Demo Sponsor', amount_cents: 500, created_at: '2026-01-01' }]
 
-export function fallbackExplain(table: string): Explain {
+export function fallbackExplain(table: string, t?: Table): Explain {
+  if (t && t.rls) {
+    const rules = t.policies.map((p) => `${p.cmd} for ${p.roles.join(', ')} where ${p.using ?? 'true'}`).join('; ')
+    return {
+      source: 'fallback',
+      explanation: `Row Level Security is ON for public.${table}. A request only sees rows that pass a policy: ${rules || 'there are no policies, so nothing is visible'}. An anonymous visitor matches no rows, so the API returns an empty list. The shield is holding.`,
+      sql: `-- No change needed. Policies on public.${table}:\n` + (t.policies.map((p) => `--   "${p.name}" (${p.cmd}) using ${p.using ?? 'true'}`).join('\n') || '--   (none: default deny)'),
+    }
+  }
+  const sensitive = (t?.columns ?? []).map((c) => c.name).filter((c) => /email|card|amount|token|phone|address/i.test(c))
   return {
     source: 'fallback',
-    explanation: `Row Level Security is disabled on public.${table}. Supabase exposes every table in the public schema through its REST API, and the anon key ships inside every browser bundle. With RLS off, anyone holding that key — any visitor to your site — can run select * on ${table} and read every row, including customer emails and payment details. Enabling RLS denies all access by default; a policy then grants back only the rows each user owns.`,
-    sql: `alter table public.${table} enable row level security;\n\ncreate policy "${table}_owner_read"\n  on public.${table} for select\n  to authenticated\n  using (auth.uid() = (select owner_id from public.projects p where p.id = project_id));`,
+    explanation: `Row Level Security is OFF on public.${table}. Supabase serves every table in the public schema through its Data API, and the publishable key ships in every browser bundle. So anyone, including every phone in this room, can select all ${t?.rows ?? ''} rows${sensitive.length ? `, including ${sensitive.join(', ')}` : ''}. Enabling RLS denies everything by default; one policy then gives each signed-in user back only the rows they own.`,
+    sql: `alter table public.${table} enable row level security;\n\ncreate policy "owners read their ${table}"\n  on public.${table} for select\n  to authenticated\n  using (owner_id = (select auth.uid()));`,
   }
 }
 

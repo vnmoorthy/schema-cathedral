@@ -34,10 +34,10 @@ Schema Cathedral makes that visible to a whole room at once:
 | 1 | A Blender fly-through dissolves into a live neon city | `get_city()` RPC introspects `pg_catalog` (tables, row counts, FKs, RLS flags, policies) |
 | 2 | Phones join, orbs of light drop onto the `visitors` tower | Supabase anonymous Auth → insert → Realtime Postgres Changes; Presence drives the live counter |
 | 3 | The `invoices` tower pulses red; phones tap **Try to read invoices** and see real rows | A plain `select` with the visitor's own session. RLS is off, so the Data API returns everything |
-| 4 | **Ask AI why** explains the leak and writes the SQL | Edge Function `ai-explain` sends the table's columns + policies to an OpenAI model (deterministic fallback if offline) |
+| 4 | **Explain why** explains the leak and writes the SQL | The auditor reads the table's columns + policies. With an OpenAI key set, Edge Function `ai-explain` asks a model; otherwise the built-in rule-based auditor answers |
 | 5 | **Apply fix**: flash, shockwave, shield closes on every screen | `apply_fix()` runs `alter table … enable row level security` + `create policy`, then a Realtime Broadcast |
 | 6 | Phones tap again: **0 rows, blocked by RLS** | Same query, same session, now filtered by the new policy |
-| 7 | Someone pays $5 in Stripe test mode and a gold tower rises | Stripe Checkout → signed webhook → Edge Function → `districts` row → Realtime |
+| 7 | *(optional, needs Stripe keys)* Someone pays $5 in Stripe test mode and a gold tower rises | Stripe Checkout → signed webhook → Edge Function → `districts` row → Realtime |
 
 ## Features
 
@@ -45,12 +45,26 @@ Schema Cathedral makes that visible to a whole room at once:
 - **Foreign-key bridges** with light pulses travelling along them.
 - **RLS force fields** and red "RLS OFF" warning rings, driven by `pg_class.relrowsecurity` and `pg_policy`.
 - **Real leak probe**: runs the query from your own browser session and shows you the rows you should not be able to see.
-- **AI policy auditor**: plain-English explanation plus the SQL fix, pinned to the selected tower.
-- **Live fix, live reset**: apply the policy and watch every connected screen update; reset to run the demo again.
+- **Policy auditor**: plain-English explanation plus the SQL fix for the selected tower. Rule-based out of the box; OpenAI-backed when a key is set.
+- **Live fix, live reset**: apply the policy and watch every connected screen update; reset to run the demo again. These presenter controls only appear when the site is opened with `?host`.
 - **Room mode**: QR join, anonymous sign-in, one orb of light per person, live viewer count.
 - **Stripe districts**: a completed test payment raises a gold skyscraper with the patron's name on every screen.
 - **Blender-rendered cinematic intro** (script included, fully procedural).
 - **Offline demo mode**: if the network dies on stage, the city runs on built-in data and every button still works.
+
+## Status (honest version)
+
+This was built in one 90-minute sitting. What is live in the hosted demo and what is in the repo but not switched on:
+
+| Piece | Hosted demo | Notes |
+| --- | --- | --- |
+| 3D city from the real Postgres catalog (`get_city`) | ✅ live | |
+| Anonymous Auth, room join, Realtime (Postgres Changes, Broadcast, Presence) | ✅ live | |
+| Real leak probe, live fix (`apply_fix`), reset | ✅ live | verified end to end |
+| Blender intro | ✅ live | `media/render_intro.py` |
+| Policy auditor | ✅ built-in rule-based auditor | `supabase/functions/ai-explain` (OpenAI-backed) is written but not deployed: needs `supabase functions deploy` + an `OPENAI_API_KEY` secret |
+| Stripe gold districts | ⏳ code only | `supabase/functions/stripe-webhook` + the `districts` table and Realtime rendering exist; needs a Stripe test Payment Link and webhook secret |
+| Storage snapshots | ⏳ bucket + policies only | no upload button in the UI yet |
 
 ## Architecture
 
@@ -98,10 +112,10 @@ flowchart LR
 | **Supabase Auth** | Anonymous sign-in so 270 people can join in one tap; the visitor's JWT is what the leak probe runs under |
 | **Supabase Postgres** | The demo schema, `pg_catalog` introspection via `security definer` RPCs, RLS policies, whitelisted DDL for the live fix |
 | **Supabase Realtime** | Postgres Changes (new visitors, new districts), Broadcast (fix / reset / probe events), Presence (live viewers) |
-| **Supabase Edge Functions** | `ai-explain` (OpenAI call with fallback) and `stripe-webhook` (signature verification, idempotent upsert) |
-| **Supabase Storage** | Public `snapshots` bucket for shareable city images |
-| **Stripe** | Payment Link / Checkout in test mode; the webhook is what changes the shared scene |
-| **OpenAI + Codex** | The RLS auditor model at runtime; Codex CLI used during the build |
+| **Supabase Edge Functions** | `ai-explain` (OpenAI call with fallback) and `stripe-webhook` (signature verification, idempotent upsert). Written, not yet deployed to the hosted demo |
+| **Supabase Storage** | Public `snapshots` bucket for shareable city images (bucket and policies only so far) |
+| **Stripe** | Payment Link / Checkout in test mode; the webhook is what changes the shared scene. Code only, not yet wired in the hosted demo |
+| **OpenAI + Codex** | Codex CLI reviewed the SQL and functions ([`docs/CODEX_REVIEW.md`](docs/CODEX_REVIEW.md)); an OpenAI model powers the auditor once a key is set |
 | **Blender** | `media/render_intro.py` procedurally builds and renders the intro fly-through |
 
 ## Run it on your own Supabase project

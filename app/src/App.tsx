@@ -31,6 +31,14 @@ function usePhone() {
   return p
 }
 
+// Presenter controls (Apply fix / Reset) only show on the host screen: open the site with ?host once.
+const IS_HOST = (() => {
+  try {
+    if (new URLSearchParams(location.search).has('host')) localStorage.setItem('sc_host', '1')
+    return localStorage.getItem('sc_host') === '1' || !import.meta.env.VITE_SUPABASE_URL
+  } catch { return true }
+})()
+
 export default function App() {
   const [city, setCity] = useState<City>(() => clone(MOCK_CITY))
   const [mock, setMock] = useState(!supabase)
@@ -186,13 +194,13 @@ export default function App() {
   const onExplain = () =>
     selected &&
     run('ai', async () => {
-      if (mockRef.current || !supabase) return setExplain(fallbackExplain(selected))
+      if (mockRef.current || !supabase) return setExplain(fallbackExplain(selected, city?.tables.find((x) => x.name === selected)))
       try {
         const { data, error } = await supabase.functions.invoke('ai-explain', { body: { table: selected, city } })
         if (error || !data?.explanation) throw error
         setExplain(data as Explain)
       } catch {
-        setExplain(fallbackExplain(selected))
+        setExplain(fallbackExplain(selected, city?.tables.find((x) => x.name === selected)))
       }
     })
 
@@ -288,14 +296,14 @@ export default function App() {
           )}
           <div className="btns">
             <button onClick={onProbe} disabled={!!busy}>{busy === 'probe' ? 'Probing…' : 'Probe as anonymous'}</button>
-            <button onClick={onExplain} disabled={!!busy}>{busy === 'ai' ? 'Thinking…' : 'Ask AI why'}</button>
-            <button className="primary" onClick={onFix} disabled={!!busy || table.rls}>{busy === 'fix' ? 'Applying…' : table.rls ? 'Shielded' : 'Apply fix'}</button>
-            <button className="ghost" onClick={onReset} disabled={!!busy}>{busy === 'reset' ? 'Resetting…' : 'Reset demo'}</button>
+            <button onClick={onExplain} disabled={!!busy}>{busy === 'ai' ? 'Thinking…' : 'Explain why'}</button>
+            {IS_HOST && <button className="primary" onClick={onFix} disabled={!!busy || table.rls}>{busy === 'fix' ? 'Applying…' : table.rls ? 'Shielded' : 'Apply fix'}</button>}
+            {IS_HOST && <button className="ghost" onClick={onReset} disabled={!!busy}>{busy === 'reset' ? 'Resetting…' : 'Reset demo'}</button>}
           </div>
           {probe && probe.table === table.name && <ProbeView p={probe} />}
           {explain && (
             <div className="explain">
-              <div className="src">{explain.source === 'openai' ? 'AI · OpenAI' : 'AI · offline fallback'}</div>
+              <div className="src">{explain.source === 'openai' ? 'OpenAI auditor' : 'Built-in auditor'}</div>
               <p>{explain.explanation}</p>
               <pre>{explain.sql}</pre>
             </div>
