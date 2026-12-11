@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Schema Cathedral — deck</title>
+<style>
+  :root { --cy:#22e6ff; --mg:#ff3cf0; --rd:#ff2a4a; --gd:#ffd166; --bg:#03040c; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: var(--bg); color: #e8fbff; font-family: -apple-system, "SF Pro Display", "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+  .slide { position: fixed; inset: 0; display: none; flex-direction: column; justify-content: center; padding: 7vh 8vw; }
+  .slide.on { display: flex; }
+  .slide::before { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(60vw 60vh at 80% 10%, rgba(34,230,255,.13), transparent 60%), radial-gradient(50vw 50vh at 10% 90%, rgba(255,60,240,.12), transparent 60%),
+      linear-gradient(rgba(17,102,170,.14) 1px, transparent 1px) 0 0/100% 6vh, linear-gradient(90deg, rgba(17,102,170,.14) 1px, transparent 1px) 0 0/6vh 100%; animation: drift 30s linear infinite; }
+  @keyframes drift { to { background-position: 0 0, 0 0, 0 6vh, 6vh 0; } }
+  h1 { font-size: 8.5vw; line-height: .95; letter-spacing: -.03em; background: linear-gradient(90deg, var(--cy), var(--mg)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h2 { font-size: 4.6vw; line-height: 1.05; letter-spacing: -.02em; margin-bottom: 4vh; }
+  p, li { font-size: 2.1vw; line-height: 1.45; color: #b9d7e6; }
+  .k { color: var(--cy); } .r { color: var(--rd); } .g { color: var(--gd); } .m { color: var(--mg); }
+  .tag { font-size: 1.3vw; letter-spacing: .25em; text-transform: uppercase; color: var(--cy); margin-bottom: 3vh; }
+  .on .a { opacity: 0; transform: translateY(3vh); animation: up .7s cubic-bezier(.2,.8,.2,1) forwards; }
+  .on .a:nth-child(2){animation-delay:.15s}.on .a:nth-child(3){animation-delay:.3s}.on .a:nth-child(4){animation-delay:.45s}.on .a:nth-child(5){animation-delay:.6s}.on .a:nth-child(6){animation-delay:.75s}.on .a:nth-child(7){animation-delay:.9s}
+  @keyframes up { to { opacity: 1; transform: none; } }
+  video.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; z-index: -1; }
+  .row { display: flex; gap: 3vw; align-items: flex-end; }
+  .card { flex: 1; border: 1px solid rgba(34,230,255,.3); border-radius: 1.4vw; padding: 2.4vh 2vw; background: rgba(6,26,42,.6); backdrop-filter: blur(6px); }
+  .card b { display: block; font-size: 2.2vw; color: #fff; margin-bottom: 1vh; }
+  .card span { font-size: 1.5vw; color: #9fc3d6; line-height: 1.4; display: block; }
+  /* towers */
+  .city { display: flex; gap: 2.2vw; align-items: flex-end; height: 42vh; margin-top: 2vh; }
+  .t { width: 7vw; border-radius: .5vw .5vw 0 0; position: relative; background: repeating-linear-gradient(0deg, rgba(34,230,255,.9) 0 .5vh, transparent .5vh 1.6vh), repeating-linear-gradient(90deg, #061a2a 0 .6vw, transparent .6vw 1.2vw), #061a2a; box-shadow: 0 0 3vw rgba(34,230,255,.45); transform-origin: bottom; }
+  .on .t { animation: rise 1.1s cubic-bezier(.2,.8,.2,1) both; }
+  .on .t:nth-child(2){animation-delay:.12s}.on .t:nth-child(3){animation-delay:.24s}.on .t:nth-child(4){animation-delay:.36s}.on .t:nth-child(5){animation-delay:.48s}.on .t:nth-child(6){animation-delay:.6s}
+  @keyframes rise { from { transform: scaleY(0); } }
+  .t i { position: absolute; left: -1.2vw; right: -1.2vw; top: -3vh; bottom: 0; border: 2px solid rgba(34,230,255,.55); border-bottom: 0; border-radius: 50% 50% 0 0 / 18% 18% 0 0; animation: shield 3s ease-in-out infinite; }
+  @keyframes shield { 50% { box-shadow: 0 0 2.4vw rgba(34,230,255,.5) inset; opacity: .6; } }
+  .t.leak { background: repeating-linear-gradient(0deg, rgba(255,42,74,.95) 0 .5vh, transparent .5vh 1.6vh), #300; box-shadow: 0 0 4vw rgba(255,42,74,.8); animation: rise 1.1s .36s both, pulse 1s 1.5s infinite alternate; }
+  @keyframes pulse { to { box-shadow: 0 0 7vw rgba(255,42,74,1); filter: brightness(1.5); } }
+  .t em { position: absolute; top: -7vh; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 1.2vw; white-space: nowrap; color: #cfefff; }
+  .t.leak em { color: var(--rd); font-weight: 700; }
+  /* steps */
+  ol { list-style: none; counter-reset: s; display: grid; gap: 1.6vh; }
+  ol li { counter-increment: s; padding-left: 4vw; position: relative; }
+  ol li::before { content: counter(s); position: absolute; left: 0; top: .2vh; width: 2.6vw; height: 2.6vw; border-radius: 50%; display: grid; place-items: center; font-size: 1.4vw; font-weight: 700; color: #03040c; background: linear-gradient(135deg, var(--cy), var(--mg)); }
+  /* flow */
+  .flow { display: flex; align-items: center; gap: 1vw; margin-top: 3vh; }
+  .node { padding: 2.2vh 1.6vw; border-radius: 1vw; border: 1px solid rgba(255,60,240,.5); background: rgba(40,6,42,.5); font-size: 1.6vw; text-align: center; flex: 1; }
+  .node small { display: block; font-size: 1.05vw; color: #9fc3d6; margin-top: .6vh; }
+  .arr { width: 3vw; height: 2px; background: linear-gradient(90deg, transparent, var(--cy)); position: relative; overflow: visible; }
+  .arr::after { content: ""; position: absolute; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: run 1.4s linear infinite; }
+  @keyframes run { from { left: 0; opacity: 0; } 30% { opacity: 1; } to { left: 100%; opacity: 0; } }
+  /* bars */
+  .bars { display: grid; gap: 2vh; margin-top: 2vh; }
+  .bar { display: grid; grid-template-columns: 17vw 1fr 6vw; align-items: center; gap: 1.5vw; font-size: 1.7vw; }
+  .bar div { height: 3.6vh; border-radius: 2vh; background: linear-gradient(90deg, var(--cy), var(--mg)); transform-origin: left; }
+  .on .bar div { animation: grow 1.2s cubic-bezier(.2,.8,.2,1) both .3s; }
+  @keyframes grow { from { transform: scaleX(0); } }
+  .bar.dim div { background: #1c3a55; }
+  .foot { position: fixed; bottom: 2.5vh; left: 8vw; right: 8vw; display: flex; justify-content: space-between; font-size: 1.1vw; color: #5f8299; letter-spacing: .1em; }
+  .big { font-size: 3vw; color: #fff; }
+  code { font-family: ui-monospace, Menlo, monospace; color: var(--gd); font-size: .92em; }
+</style>
+</head>
+<body>
+
+<section class="slide on">
+  <video class="bg" src="./intro.mp4" autoplay muted loop playsinline></video>
+  <div class="tag a">Supabase Builder Day × Codex Community · San Francisco</div>
+  <h1 class="a">Schema<br/>Cathedral</h1>
+  <p class="a big" style="margin-top:3vh">Your database, as a city at night.</p>
+</section>
+
+<section class="slide">
+  <div class="tag a">The problem</div>
+  <h2 class="a">The most important setting in Supabase is <span class="r">invisible.</span></h2>
+  <div class="row">
+    <div class="card a"><b class="k">Table with RLS</b><span>Looks like a table.<br/>Returns only your rows.</span></div>
+    <div class="card a" style="border-color:rgba(255,42,74,.6)"><b class="r">Table without RLS</b><span>Looks exactly the same.<br/>Returns everyone's rows to anyone with the public key.</span></div>
+  </div>
+  <p class="a" style="margin-top:4vh">You find out which one you have when somebody else reads it.</p>
+</section>
+
+<section class="slide">
+  <div class="tag a">The idea</div>
+  <h2 class="a">So make it something a whole room can <span class="k">see.</span></h2>
+  <div class="city a">
+    <div class="t" style="height:60%"><i></i><em>profiles</em></div>
+    <div class="t" style="height:85%"><i></i><em>payments</em></div>
+    <div class="t" style="height:45%"><i></i><em>teams</em></div>
+    <div class="t leak" style="height:78%"><em>invoices · RLS OFF</em></div>
+    <div class="t" style="height:66%"><i></i><em>comments</em></div>
+    <div class="t" style="height:52%"><i></i><em>projects</em></div>
+    <div style="flex:1;padding-left:3vw">
+      <p><span class="k">Towers</span> are tables. Height is row count.</p>
+      <p><span class="m">Bridges</span> are foreign keys.</p>
+      <p><span class="k">Force fields</span> are RLS policies.</p>
+      <p><span class="r">Red</span> means anyone can read it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="tag a">The loop</div>
+  <h2 class="a">One unbroken, real loop.</h2>
+  <ol>
+    <li class="a">The city rises from the live Postgres catalog.</li>
+    <li class="a">The room scans a QR code and lands on the <code>visitors</code> tower as lights.</li>
+    <li class="a">Every phone reads the leaked <code>invoices</code> rows. <span class="r">For real.</span></li>
+    <li class="a">The auditor explains the leak and writes the policy.</li>
+    <li class="a">Apply fix: the shield snaps shut on <span class="k">every screen at once.</span></li>
+    <li class="a">Same phones, same query: <span class="k">0 rows.</span></li>
+  </ol>
+</section>
+
+<section class="slide">
+  <div class="tag a">Live demo</div>
+  <h1 class="a" style="font-size:6.5vw">Take out your phone.</h1>
+  <p class="a big" style="margin-top:4vh"><span class="k">vnmoorthy.github.io/schema-cathedral</span></p>
+  <p class="a" style="margin-top:2vh">No sign-up. One tap. You are a window in the city.</p>
+</section>
+
+<section class="slide">
+  <div class="tag a">How it works</div>
+  <h2 class="a">Everything on screen is a real Supabase call.</h2>
+  <div class="flow a">
+    <div class="node">📱 Phones<small>anonymous Auth</small></div><div class="arr"></div>
+    <div class="node">Postgres<small>RLS · RPC · pg_catalog</small></div><div class="arr"></div>
+    <div class="node">Realtime<small>Changes · Broadcast · Presence</small></div><div class="arr"></div>
+    <div class="node" style="border-color:rgba(34,230,255,.6)">🏙️ The city<small>React Three Fiber</small></div>
+  </div>
+  <p class="a" style="margin-top:5vh">The intro is a procedural <span class="g">Blender</span> scene, rendered headless from one Python script.</p>
+</section>
+
+<section class="slide">
+  <div class="tag a">What is real</div>
+  <h2 class="a">No mock-ups behind the glow.</h2>
+  <div class="row">
+    <div class="card a"><b><code>get_city()</code></b><span>One SQL function reads <code>pg_class</code>, <code>pg_policy</code> and <code>pg_constraint</code>. Point it at any schema.</span></div>
+    <div class="card a"><b>The probe</b><span>A plain <code>select</code> from your own browser session. If rows come back, the leak is proven.</span></div>
+    <div class="card a"><b><code>apply_fix()</code></b><span>Real DDL: <code>enable row level security</code> plus a policy. Whitelisted, not arbitrary SQL.</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="tag a">The stack</div>
+  <h2 class="a">Built on the sponsors' tools.</h2>
+  <div class="row">
+    <div class="card a"><b class="k">Live tonight</b><span>Supabase Auth (anonymous)<br/>Supabase Postgres + RLS + RPC<br/>Supabase Realtime (all three modes)<br/>Blender intro</span></div>
+    <div class="card a" style="border-color:rgba(255,209,102,.5)"><b class="g">In the repo, next to switch on</b><span>Edge Function: OpenAI-backed auditor<br/>Edge Function: Stripe webhook → gold districts<br/>Storage: shareable city snapshots</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="tag a">How it was chosen</div>
+  <h2 class="a">50 ideas. 50 red-team judges. One winner.</h2>
+  <div class="bars a">
+    <div class="bar"><span>Schema Cathedral</span><div style="width:100%"></div><b>60</b></div>
+    <div class="bar dim"><span>Hivemind Reef</span><div style="width:73%"></div><b>44</b></div>
+    <div class="bar dim"><span>Bounty Nebula</span><div style="width:55%"></div><b>33</b></div>
+    <div class="bar dim"><span>Patron Orbit</span><div style="width:35%"></div><b>21</b></div>
+  </div>
+  <p class="a" style="margin-top:4vh">14 first-place votes, zero vetoes. Their advice: cut everything except one real loop. So I did.</p>
+</section>
+
+<section class="slide">
+  <video class="bg" src="./intro.mp4" autoplay muted loop playsinline></video>
+  <div class="tag a">Open source · MIT</div>
+  <h1 class="a" style="font-size:6vw">Point it at your own database<br/>before someone else does.</h1>
+  <p class="a big" style="margin-top:4vh"><span class="k">github.com/vnmoorthy/schema-cathedral</span></p>
+</section>
+
+<div class="foot"><span>SCHEMA CATHEDRAL</span><span id="n">1 / 10</span></div>
+<script>
+  const s = [...document.querySelectorAll('.slide')]; let i = 0;
+  const go = (d) => { s[i].classList.remove('on'); i = Math.max(0, Math.min(s.length - 1, i + d)); s[i].classList.add('on'); document.getElementById('n').textContent = (i + 1) + ' / ' + s.length; };
+  addEventListener('keydown', (e) => { if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) go(1); if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) go(-1); });
+  addEventListener('click', (e) => go(e.clientX < innerWidth * 0.3 ? -1 : 1));
+</script>
+</body>
+</html>
