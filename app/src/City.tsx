@@ -121,7 +121,8 @@ function Tower({ t, pos, h, selected, onSelect }: { t: Table; pos: THREE.Vector3
   })
 
   const r = 1.2
-  const shieldR = Math.max(2.2, h * 0.75)
+  const shieldR = 1
+  const shieldScale: [number, number, number] = [2.3, h + 1.4, 2.3]
   return (
     <group position={pos}>
       <mesh
@@ -150,12 +151,12 @@ function Tower({ t, pos, h, selected, onSelect }: { t: Table; pos: THREE.Vector3
       )}
       {t.rls && (
         <group ref={shield}>
-          <mesh>
+          <mesh scale={shieldScale}>
             <sphereGeometry args={[shieldR, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
-            <meshBasicMaterial color="#22e6ff" transparent opacity={0.1} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} />
+            <meshBasicMaterial color="#22e6ff" transparent opacity={0.07} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} />
           </mesh>
-          <mesh ref={wire}>
-            <sphereGeometry args={[shieldR * 1.01, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
+          <mesh ref={wire} scale={shieldScale}>
+            <sphereGeometry args={[shieldR * 1.01, 14, 7, 0, Math.PI * 2, 0, Math.PI / 2]} />
             <meshBasicMaterial color="#22e6ff" wireframe transparent opacity={0.18} blending={THREE.AdditiveBlending} depthWrite={false} />
           </mesh>
         </group>
@@ -280,9 +281,9 @@ function CameraRig({ target }: { target: THREE.Vector3 | null }) {
     since.current += dt
     if (since.current > 1.8) return
     const k = Math.min(1, dt * 3)
-    controls.target.lerp(target.clone().setY(3), k)
+    controls.target.lerp(target.clone().multiplyScalar(0.45).setY(4), k)
     const dir = camera.position.clone().sub(controls.target).setY(0).normalize()
-    const goal = target.clone().add(dir.multiplyScalar(14)).setY(9)
+    const goal = target.clone().add(dir.multiplyScalar(26)).setY(15)
     camera.position.lerp(goal, k * 0.7)
     controls.update()
   })

@@ -86,3 +86,6 @@ button.ghost { background: transparent; }
   .brand p { display: none; }
   .ticker { font-size: 12px; }
 }
+
+/* overlay UI sits above 3D labels */
+.brand, .qr, .panel, .ticker, .sheet, .sheet-tab { z-index: 50; }
